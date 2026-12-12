@@ -1,12 +1,12 @@
 import Foundation
 
-/// State holder + dispatcher for the mic ribbon button.
+/// State holder + dispatcher for the mic button.
 ///
 /// Two responsibilities:
 /// 1. When the user taps the mic, decide whether to hand off to an external
 ///    transcription app (Super Whisper) or open an empty text-input modal.
 /// 2. When the external app calls back into the app via the
-///    `telecmux://voice-callback?text=...` URL, surface the transcript and
+///    `teleorca://voice-callback?text=...` URL, surface the transcript and
 ///    open the modal so the user can review + send.
 ///
 /// Views observe `isModalPresented` and `transcribedText`.
@@ -18,7 +18,7 @@ final class VoiceInputCoordinator {
     /// Text to seed the modal's TextEditor with. Empty for manual entry.
     var transcribedText: String = ""
 
-    /// Called from ribbon button. With voiceProvider == .superWhisper we
+    /// Called from the mic button. With voiceProvider == .superWhisper we
     /// hand off to that app; otherwise we open the in-app modal, which
     /// hosts the on-device SFSpeechRecognizer-based live transcriber.
     func handleVoiceButton(settings: AppSettings) {
@@ -31,7 +31,7 @@ final class VoiceInputCoordinator {
 
     /// Called from `App.onOpenURL` when an external app sends us a transcript.
     func handleCallbackURL(_ url: URL) {
-        guard url.scheme == "telecmux",
+        guard url.scheme == "teleorca",
               url.host == "voice-callback",
               let comps = URLComponents(url: url, resolvingAgainstBaseURL: false),
               let item = comps.queryItems?.first(where: { $0.name == "text" }),

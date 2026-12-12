@@ -10,7 +10,6 @@
 		549209BD9A061593509D3A28 /* TelecmuxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E1D418BB2D9FB67AE86DC7D /* TelecmuxApp.swift */; };
 		0BA5599BA8F6C23C17709334 /* Host.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41B9A81459F91BA29B484041 /* Host.swift */; };
 		9AD97B0DCE2650C15E7436BE /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 506D3F22B8E512F8477704DD /* Session.swift */; };
-		4409E77D383293F34BAB53EF /* RibbonConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5431404A90840D58CD203A9D /* RibbonConfig.swift */; };
 		29607E6FE67F3F6682C16A8B /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A68B9D5B1DCF7CFA46CF132 /* AppSettings.swift */; };
 		BD2F5E31C88CCD88254DAE6D /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B245735556D145C235EC2451 /* DataStore.swift */; };
 		8289A071E829C23F907E366D /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 671A41A0D0B1223FFFAE7AE1 /* KeychainManager.swift */; };
@@ -18,25 +17,41 @@
 		C1DD16D12B91BA7FD453A7C7 /* VoiceInputCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BF68FB3F9235F3D05D9D9ED /* VoiceInputCoordinator.swift */; };
 		4A827C5B6082616D84719E1E /* SuperWhisperProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCB48B1DF698E003796C384C /* SuperWhisperProvider.swift */; };
 		B7B7B7B7B7B7B7B7B7VOICE7 /* LiveTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F7F7F7F7F7F7F7F7VOICE7 /* LiveTranscriber.swift */; };
-		6B878949F84012546095F751 /* SessionListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2435F9E8A183D6150175307 /* SessionListView.swift */; };
-		23E6FFF7CBAA7AABAE61BD6D /* NewSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D4E3F8BA81DD11469FAE479 /* NewSessionView.swift */; };
+		6B878949F84012546095F751 /* HostListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2435F9E8A183D6150175307 /* HostListView.swift */; };
 		56E185D7340403E3A2698C5B /* NewHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37793D32B81DDE173E82EAD /* NewHostView.swift */; };
 		B80371DE1CA43395E2B4C53B /* VoiceInputModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DEAE89058FED6E1760B2389 /* VoiceInputModal.swift */; };
-		B8B8B8B8B8B8B8B8B8LIVE08 /* LiveInputField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F8F8F8F8F8F8F8F8LIVE08 /* LiveInputField.swift */; };
-		B9B9B9B9B9B9B9B9B9JOYS09 /* DirectionJoystick.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9F9F9F9F9F9F9F9F9JOYS09 /* DirectionJoystick.swift */; };
 		9427E70309498CDBF08B3846 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD59E0EB71DC1D5B631D2753 /* SettingsView.swift */; };
 		A1B2C3D4E5F60718192A3B4C /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5E6F708192A3B4C5D6E7F80 /* AboutView.swift */; };
 		B3C4D5E6F7081920CCCCDDDD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2B3C4D5E6F70819AAAABBBB /* Assets.xcassets */; };
 		9338B8421E2ADFC2C45471BD /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281571BEA9FA0A063ED80B4A /* ModelTests.swift */; };
-		DFCF0B3F36E792A3642C085B /* RibbonConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92006A94E8BEE3AAE62B6C19 /* RibbonConfigTests.swift */; };
+		DFCF0B3F36E792A3642C085B /* HighlighterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92006A94E8BEE3AAE62B6C19 /* HighlighterTests.swift */; };
 		698EC92E23FFC9F980449B63 /* DataStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93D8483C507AE268486180F /* DataStoreTests.swift */; };
 		3602275B36C43BCED095D43D /* URLSchemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40AD2C9FD9796DDCE059852F /* URLSchemeTests.swift */; };
 		B1B1B1B1B1B1B1B1B1CMUX01 /* CmuxModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1F1F1F1F1F1F1F1F1CMUX01 /* CmuxModels.swift */; };
 		B2B2B2B2B2B2B2B2B2CMUX02 /* CmuxCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2F2F2F2F2F2F2F2CMUX02 /* CmuxCommand.swift */; };
-		B3B3B3B3B3B3B3B3B3CMUX03 /* CmuxController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F3F3F3F3F3F3F3F3CMUX03 /* CmuxController.swift */; };
+		B3B3B3B3B3B3B3B3B3CMUX03 /* CmuxBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F3F3F3F3F3F3F3F3CMUX03 /* CmuxBackend.swift */; };
 		B4B4B4B4B4B4B4B4B4VIEW04 /* PaneBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4F4F4F4F4F4F4F4F4VIEW04 /* PaneBoardView.swift */; };
 		B5B5B5B5B5B5B5B5B5VIEW05 /* PaneFocusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F5F5F5F5F5F5F5F5VIEW05 /* PaneFocusView.swift */; };
 		B6B6B6B6B6B6B6B6B6HLITE6 /* CmuxScreenHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6F6F6F6F6F6F6F6F6HLITE6 /* CmuxScreenHighlighter.swift */; };
+		B0B0B0B0B0B0B0B0REMOTE01 /* RemoteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0REMOTE01 /* RemoteModels.swift */; };
+		B0B0B0B0B0B0B0B0REMOTE02 /* RemoteBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0REMOTE02 /* RemoteBackend.swift */; };
+		B0B0B0B0B0B0B0B0REMOTE03 /* RemoteController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A0A0A0A0A0A0A0REMOTE03 /* RemoteController.swift */; };
+		B1B1B1B1B1B1B1B1ORCA0001 /* OrcaModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1A1A1A1A1ORCA0001 /* OrcaModels.swift */; };
+		B1B1B1B1B1B1B1B1ORCA0002 /* OrcaCommand.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1A1A1A1A1ORCA0002 /* OrcaCommand.swift */; };
+		B1B1B1B1B1B1B1B1ORCA0003 /* OrcaBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1A1A1A1A1ORCA0003 /* OrcaBackend.swift */; };
+		B2B2B2B2B2B2B2B2ORCATST1 /* OrcaBackendTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A2A2A2A2A2A2A2ORCATST1 /* OrcaBackendTests.swift */; };
+		B4B4B4B4B4B4B4B4THEME001 /* Icons.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3THEME001 /* Icons.swift */; };
+		B4B4B4B4B4B4B4B4SSHLNK01 /* HostLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3SSHLNK01 /* HostLink.swift */; };
+		B4B4B4B4B4B4B4B4BOTS0001 /* BotModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3BOTS0001 /* BotModels.swift */; };
+		B4B4B4B4B4B4B4B4BOTS0002 /* ChatTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3BOTS0002 /* ChatTimeline.swift */; };
+		B4B4B4B4B4B4B4B4BOTS0003 /* BotListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3BOTS0003 /* BotListModel.swift */; };
+		B4B4B4B4B4B4B4B4BOTS0004 /* ChatModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3BOTS0004 /* ChatModel.swift */; };
+		B4B4B4B4B4B4B4B4BOTS0005 /* Markdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3BOTS0005 /* Markdown.swift */; };
+		B4B4B4B4B4B4B4B4ORCA0004 /* OrcaChats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3ORCA0004 /* OrcaChats.swift */; };
+		B4B4B4B4B4B4B4B4VIEW0011 /* BotListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3VIEW0011 /* BotListView.swift */; };
+		B4B4B4B4B4B4B4B4VIEW0012 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3VIEW0012 /* ChatView.swift */; };
+		B4B4B4B4B4B4B4B4TEST0002 /* OrcaChatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3TEST0002 /* OrcaChatTests.swift */; };
+		B4B4B4B4B4B4B4B4FONT0001 /* SymbolsNerdFontMono-Subset.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3FONT0001 /* SymbolsNerdFontMono-Subset.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,17 +60,16 @@
 			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 6439CF22188FA14BBD363342;
-			remoteInfo = Telecmux;
+			remoteInfo = TeleOrca;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		CE29BE284D8E7CDFA377A125 /* Telecmux.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Telecmux.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CE29BE284D8E7CDFA377A125 /* TeleOrca.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TeleOrca.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		009563950D464DFEFC18EBED /* TelecmuxTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TelecmuxTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3E1D418BB2D9FB67AE86DC7D /* TelecmuxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelecmuxApp.swift; sourceTree = "<group>"; };
 		41B9A81459F91BA29B484041 /* Host.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Host.swift; sourceTree = "<group>"; };
 		506D3F22B8E512F8477704DD /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
-		5431404A90840D58CD203A9D /* RibbonConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RibbonConfig.swift; sourceTree = "<group>"; };
 		0A68B9D5B1DCF7CFA46CF132 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		B245735556D145C235EC2451 /* DataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStore.swift; sourceTree = "<group>"; };
 		671A41A0D0B1223FFFAE7AE1 /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
@@ -63,16 +77,13 @@
 		2BF68FB3F9235F3D05D9D9ED /* VoiceInputCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceInputCoordinator.swift; sourceTree = "<group>"; };
 		FCB48B1DF698E003796C384C /* SuperWhisperProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuperWhisperProvider.swift; sourceTree = "<group>"; };
 		F7F7F7F7F7F7F7F7F7VOICE7 /* LiveTranscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTranscriber.swift; sourceTree = "<group>"; };
-		F2435F9E8A183D6150175307 /* SessionListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionListView.swift; sourceTree = "<group>"; };
-		8D4E3F8BA81DD11469FAE479 /* NewSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSessionView.swift; sourceTree = "<group>"; };
+		F2435F9E8A183D6150175307 /* HostListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostListView.swift; sourceTree = "<group>"; };
 		C37793D32B81DDE173E82EAD /* NewHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewHostView.swift; sourceTree = "<group>"; };
 		9DEAE89058FED6E1760B2389 /* VoiceInputModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceInputModal.swift; sourceTree = "<group>"; };
-		F8F8F8F8F8F8F8F8F8LIVE08 /* LiveInputField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveInputField.swift; sourceTree = "<group>"; };
-		F9F9F9F9F9F9F9F9F9JOYS09 /* DirectionJoystick.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionJoystick.swift; sourceTree = "<group>"; };
 		CD59E0EB71DC1D5B631D2753 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		0096DDB5D5C93DB7732319BF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		281571BEA9FA0A063ED80B4A /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
-		92006A94E8BEE3AAE62B6C19 /* RibbonConfigTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RibbonConfigTests.swift; sourceTree = "<group>"; };
+		92006A94E8BEE3AAE62B6C19 /* HighlighterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighlighterTests.swift; sourceTree = "<group>"; };
 		B93D8483C507AE268486180F /* DataStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStoreTests.swift; sourceTree = "<group>"; };
 		40AD2C9FD9796DDCE059852F /* URLSchemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSchemeTests.swift; sourceTree = "<group>"; };
 		D5E6F708192A3B4C5D6E7F80 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
@@ -80,10 +91,29 @@
 		E1F2A3B4C5D6E7F8EEEEFFFF /* Telecmux.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Telecmux.entitlements; sourceTree = "<group>"; };
 		F1F1F1F1F1F1F1F1F1CMUX01 /* CmuxModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CmuxModels.swift; sourceTree = "<group>"; };
 		F2F2F2F2F2F2F2F2F2CMUX02 /* CmuxCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CmuxCommand.swift; sourceTree = "<group>"; };
-		F3F3F3F3F3F3F3F3F3CMUX03 /* CmuxController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CmuxController.swift; sourceTree = "<group>"; };
+		F3F3F3F3F3F3F3F3F3CMUX03 /* CmuxBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CmuxBackend.swift; sourceTree = "<group>"; };
 		F4F4F4F4F4F4F4F4F4VIEW04 /* PaneBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaneBoardView.swift; sourceTree = "<group>"; };
 		F5F5F5F5F5F5F5F5F5VIEW05 /* PaneFocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaneFocusView.swift; sourceTree = "<group>"; };
 		F6F6F6F6F6F6F6F6F6HLITE6 /* CmuxScreenHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CmuxScreenHighlighter.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0REMOTE01 /* RemoteModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteModels.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0REMOTE02 /* RemoteBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteBackend.swift; sourceTree = "<group>"; };
+		A0A0A0A0A0A0A0A0REMOTE03 /* RemoteController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteController.swift; sourceTree = "<group>"; };
+		A1A1A1A1A1A1A1A1ORCA0001 /* OrcaModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrcaModels.swift; sourceTree = "<group>"; };
+		A1A1A1A1A1A1A1A1ORCA0002 /* OrcaCommand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrcaCommand.swift; sourceTree = "<group>"; };
+		A1A1A1A1A1A1A1A1ORCA0003 /* OrcaBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrcaBackend.swift; sourceTree = "<group>"; };
+		A2A2A2A2A2A2A2A2ORCATST1 /* OrcaBackendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrcaBackendTests.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3THEME001 /* Icons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Icons.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3SSHLNK01 /* HostLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostLink.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3BOTS0001 /* BotModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BotModels.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3BOTS0002 /* ChatTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTimeline.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3BOTS0003 /* BotListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BotListModel.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3BOTS0004 /* ChatModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatModel.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3BOTS0005 /* Markdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Markdown.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3ORCA0004 /* OrcaChats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrcaChats.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3VIEW0011 /* BotListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BotListView.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3VIEW0012 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3TEST0002 /* OrcaChatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrcaChatTests.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3FONT0001 /* SymbolsNerdFontMono-Subset.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SymbolsNerdFontMono-Subset.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,7 +146,7 @@
 		BF7A2D27A78D590BDEF15AF2 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CE29BE284D8E7CDFA377A125 /* Telecmux.app */,
+				CE29BE284D8E7CDFA377A125 /* TeleOrca.app */,
 				009563950D464DFEFC18EBED /* TelecmuxTests.xctest */,
 			);
 			name = Products;
@@ -129,6 +159,10 @@
 				9CF43B31E8845D861542A38E /* Models */,
 				F26201C1E65404DE8245CC9E /* Storage */,
 				7856F3F774A086F38BD22482 /* SSH */,
+				C2C2C2C2C2C2C2C2THEMEGP1 /* Theme */,
+				C3C3C3C3C3C3C3C3BOTSGRP1 /* Bots */,
+				C0C0C0C0C0C0C0C0REMOTEGP /* Remote */,
+				C1C1C1C1C1C1C1C1ORCAGRP1 /* Orca */,
 				9999999999999999CMUXGRP1 /* Cmux */,
 				D4D506C1E0D997D1DF57082B /* Voice */,
 				C454586A1F4E28C340BDC1AD /* Views */,
@@ -153,7 +187,6 @@
 			children = (
 				41B9A81459F91BA29B484041 /* Host.swift */,
 				506D3F22B8E512F8477704DD /* Session.swift */,
-				5431404A90840D58CD203A9D /* RibbonConfig.swift */,
 				0A68B9D5B1DCF7CFA46CF132 /* AppSettings.swift */,
 			);
 			path = Models;
@@ -171,6 +204,7 @@
 		7856F3F774A086F38BD22482 /* SSH */ = {
 			isa = PBXGroup;
 			children = (
+				A3A3A3A3A3A3A3A3SSHLNK01 /* HostLink.swift */,
 				1046FBE859BC4B08201D8384 /* SSHConnectionManager.swift */,
 			);
 			path = SSH;
@@ -189,14 +223,13 @@
 		C454586A1F4E28C340BDC1AD /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				F2435F9E8A183D6150175307 /* SessionListView.swift */,
-				8D4E3F8BA81DD11469FAE479 /* NewSessionView.swift */,
+				A3A3A3A3A3A3A3A3VIEW0011 /* BotListView.swift */,
+				A3A3A3A3A3A3A3A3VIEW0012 /* ChatView.swift */,
+				F2435F9E8A183D6150175307 /* HostListView.swift */,
 				C37793D32B81DDE173E82EAD /* NewHostView.swift */,
 				F4F4F4F4F4F4F4F4F4VIEW04 /* PaneBoardView.swift */,
 				F5F5F5F5F5F5F5F5F5VIEW05 /* PaneFocusView.swift */,
 				9DEAE89058FED6E1760B2389 /* VoiceInputModal.swift */,
-				F8F8F8F8F8F8F8F8F8LIVE08 /* LiveInputField.swift */,
-				F9F9F9F9F9F9F9F9F9JOYS09 /* DirectionJoystick.swift */,
 				CD59E0EB71DC1D5B631D2753 /* SettingsView.swift */,
 				D5E6F708192A3B4C5D6E7F80 /* AboutView.swift */,
 			);
@@ -208,7 +241,7 @@
 			children = (
 				F1F1F1F1F1F1F1F1F1CMUX01 /* CmuxModels.swift */,
 				F2F2F2F2F2F2F2F2F2CMUX02 /* CmuxCommand.swift */,
-				F3F3F3F3F3F3F3F3F3CMUX03 /* CmuxController.swift */,
+				F3F3F3F3F3F3F3F3F3CMUX03 /* CmuxBackend.swift */,
 				F6F6F6F6F6F6F6F6F6HLITE6 /* CmuxScreenHighlighter.swift */,
 			);
 			path = Cmux;
@@ -217,6 +250,7 @@
 		45B877375D6D6297BAAF2860 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				A3A3A3A3A3A3A3A3FONT0001 /* SymbolsNerdFontMono-Subset.ttf */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -224,27 +258,70 @@
 		1053437449B7D33F1E8ACD5E /* TelecmuxTests */ = {
 			isa = PBXGroup;
 			children = (
+				A3A3A3A3A3A3A3A3TEST0002 /* OrcaChatTests.swift */,
 				281571BEA9FA0A063ED80B4A /* ModelTests.swift */,
-				92006A94E8BEE3AAE62B6C19 /* RibbonConfigTests.swift */,
+				92006A94E8BEE3AAE62B6C19 /* HighlighterTests.swift */,
 				B93D8483C507AE268486180F /* DataStoreTests.swift */,
 				40AD2C9FD9796DDCE059852F /* URLSchemeTests.swift */,
+				A2A2A2A2A2A2A2A2ORCATST1 /* OrcaBackendTests.swift */,
 			);
 			path = TelecmuxTests;
+			sourceTree = "<group>";
+		};
+		C0C0C0C0C0C0C0C0REMOTEGP /* Remote */ = {
+			isa = PBXGroup;
+			children = (
+				A0A0A0A0A0A0A0A0REMOTE01 /* RemoteModels.swift */,
+				A0A0A0A0A0A0A0A0REMOTE02 /* RemoteBackend.swift */,
+				A0A0A0A0A0A0A0A0REMOTE03 /* RemoteController.swift */,
+			);
+			path = Remote;
+			sourceTree = "<group>";
+		};
+		C1C1C1C1C1C1C1C1ORCAGRP1 /* Orca */ = {
+			isa = PBXGroup;
+			children = (
+				A3A3A3A3A3A3A3A3ORCA0004 /* OrcaChats.swift */,
+				A1A1A1A1A1A1A1A1ORCA0001 /* OrcaModels.swift */,
+				A1A1A1A1A1A1A1A1ORCA0002 /* OrcaCommand.swift */,
+				A1A1A1A1A1A1A1A1ORCA0003 /* OrcaBackend.swift */,
+			);
+			path = Orca;
+			sourceTree = "<group>";
+		};
+		C2C2C2C2C2C2C2C2THEMEGP1 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				A3A3A3A3A3A3A3A3THEME001 /* Icons.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		C3C3C3C3C3C3C3C3BOTSGRP1 /* Bots */ = {
+			isa = PBXGroup;
+			children = (
+				A3A3A3A3A3A3A3A3BOTS0001 /* BotModels.swift */,
+				A3A3A3A3A3A3A3A3BOTS0002 /* ChatTimeline.swift */,
+				A3A3A3A3A3A3A3A3BOTS0003 /* BotListModel.swift */,
+				A3A3A3A3A3A3A3A3BOTS0004 /* ChatModel.swift */,
+				A3A3A3A3A3A3A3A3BOTS0005 /* Markdown.swift */,
+			);
+			path = Bots;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		6439CF22188FA14BBD363342 /* Telecmux */ = {
+		6439CF22188FA14BBD363342 /* TeleOrca */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = E850913E5F419DF1836B1B18 /* Build configuration list for PBXNativeTarget "Telecmux" */;
+			buildConfigurationList = E850913E5F419DF1836B1B18 /* Build configuration list for PBXNativeTarget "TeleOrca" */;
 			buildPhases = (869AA75568406BC6181D282D /* Sources */,56BAF137DAAFD967197255D3 /* Frameworks */,77417434AB4C68AD87C05857 /* Resources */,);
 			buildRules = ();
 			dependencies = ();
-			name = Telecmux;
+			name = TeleOrca;
 			packageProductDependencies = (37FF97CD4A0BED4117C57BF9 /* Citadel */,);
-			productName = Telecmux;
-			productReference = CE29BE284D8E7CDFA377A125 /* Telecmux.app */;
+			productName = TeleOrca;
+			productReference = CE29BE284D8E7CDFA377A125 /* TeleOrca.app */;
 			productType = "com.apple.product-type.application";
 		};
 		BA128F9D3C0D15FFB32AEEA8 /* TelecmuxTests */ = {
@@ -273,7 +350,7 @@
 			productRefGroup = BF7A2D27A78D590BDEF15AF2 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (6439CF22188FA14BBD363342 /* Telecmux */,BA128F9D3C0D15FFB32AEEA8 /* TelecmuxTests */,);
+			targets = (6439CF22188FA14BBD363342 /* TeleOrca */,BA128F9D3C0D15FFB32AEEA8 /* TelecmuxTests */,);
 		};
 /* End PBXProject section */
 
@@ -283,6 +360,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B3C4D5E6F7081920CCCCDDDD /* Assets.xcassets in Resources */,
+				B4B4B4B4B4B4B4B4FONT0001 /* SymbolsNerdFontMono-Subset.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -296,7 +374,6 @@
 				549209BD9A061593509D3A28 /* TelecmuxApp.swift in Sources */,
 				0BA5599BA8F6C23C17709334 /* Host.swift in Sources */,
 				9AD97B0DCE2650C15E7436BE /* Session.swift in Sources */,
-				4409E77D383293F34BAB53EF /* RibbonConfig.swift in Sources */,
 				29607E6FE67F3F6682C16A8B /* AppSettings.swift in Sources */,
 				BD2F5E31C88CCD88254DAE6D /* DataStore.swift in Sources */,
 				8289A071E829C23F907E366D /* KeychainManager.swift in Sources */,
@@ -304,17 +381,30 @@
 				C1DD16D12B91BA7FD453A7C7 /* VoiceInputCoordinator.swift in Sources */,
 				4A827C5B6082616D84719E1E /* SuperWhisperProvider.swift in Sources */,
 				B7B7B7B7B7B7B7B7B7VOICE7 /* LiveTranscriber.swift in Sources */,
-				6B878949F84012546095F751 /* SessionListView.swift in Sources */,
-				23E6FFF7CBAA7AABAE61BD6D /* NewSessionView.swift in Sources */,
+				6B878949F84012546095F751 /* HostListView.swift in Sources */,
 				56E185D7340403E3A2698C5B /* NewHostView.swift in Sources */,
 				B80371DE1CA43395E2B4C53B /* VoiceInputModal.swift in Sources */,
-				B8B8B8B8B8B8B8B8B8LIVE08 /* LiveInputField.swift in Sources */,
-				B9B9B9B9B9B9B9B9B9JOYS09 /* DirectionJoystick.swift in Sources */,
 				9427E70309498CDBF08B3846 /* SettingsView.swift in Sources */,
 				A1B2C3D4E5F60718192A3B4C /* AboutView.swift in Sources */,
 				B1B1B1B1B1B1B1B1B1CMUX01 /* CmuxModels.swift in Sources */,
 				B2B2B2B2B2B2B2B2B2CMUX02 /* CmuxCommand.swift in Sources */,
-				B3B3B3B3B3B3B3B3B3CMUX03 /* CmuxController.swift in Sources */,
+				B3B3B3B3B3B3B3B3B3CMUX03 /* CmuxBackend.swift in Sources */,
+				B4B4B4B4B4B4B4B4THEME001 /* Icons.swift in Sources */,
+				B4B4B4B4B4B4B4B4SSHLNK01 /* HostLink.swift in Sources */,
+				B4B4B4B4B4B4B4B4BOTS0001 /* BotModels.swift in Sources */,
+				B4B4B4B4B4B4B4B4BOTS0002 /* ChatTimeline.swift in Sources */,
+				B4B4B4B4B4B4B4B4BOTS0003 /* BotListModel.swift in Sources */,
+				B4B4B4B4B4B4B4B4BOTS0004 /* ChatModel.swift in Sources */,
+				B4B4B4B4B4B4B4B4BOTS0005 /* Markdown.swift in Sources */,
+				B4B4B4B4B4B4B4B4ORCA0004 /* OrcaChats.swift in Sources */,
+				B4B4B4B4B4B4B4B4VIEW0011 /* BotListView.swift in Sources */,
+				B4B4B4B4B4B4B4B4VIEW0012 /* ChatView.swift in Sources */,
+				B0B0B0B0B0B0B0B0REMOTE01 /* RemoteModels.swift in Sources */,
+				B0B0B0B0B0B0B0B0REMOTE02 /* RemoteBackend.swift in Sources */,
+				B0B0B0B0B0B0B0B0REMOTE03 /* RemoteController.swift in Sources */,
+				B1B1B1B1B1B1B1B1ORCA0001 /* OrcaModels.swift in Sources */,
+				B1B1B1B1B1B1B1B1ORCA0002 /* OrcaCommand.swift in Sources */,
+				B1B1B1B1B1B1B1B1ORCA0003 /* OrcaBackend.swift in Sources */,
 				B4B4B4B4B4B4B4B4B4VIEW04 /* PaneBoardView.swift in Sources */,
 				B5B5B5B5B5B5B5B5B5VIEW05 /* PaneFocusView.swift in Sources */,
 				B6B6B6B6B6B6B6B6B6HLITE6 /* CmuxScreenHighlighter.swift in Sources */,
@@ -326,7 +416,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				9338B8421E2ADFC2C45471BD /* ModelTests.swift in Sources */,
-				DFCF0B3F36E792A3642C085B /* RibbonConfigTests.swift in Sources */,
+				B2B2B2B2B2B2B2B2ORCATST1 /* OrcaBackendTests.swift in Sources */,
+				B4B4B4B4B4B4B4B4TEST0002 /* OrcaChatTests.swift in Sources */,
+				DFCF0B3F36E792A3642C085B /* HighlighterTests.swift in Sources */,
 				698EC92E23FFC9F980449B63 /* DataStoreTests.swift in Sources */,
 				3602275B36C43BCED095D43D /* URLSchemeTests.swift in Sources */,
 			);
@@ -337,7 +429,7 @@
 /* Begin PBXTargetDependency section */
 		EE543492886B1A944A594DA2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 6439CF22188FA14BBD363342 /* Telecmux */;
+			target = 6439CF22188FA14BBD363342 /* TeleOrca */;
 			targetProxy = CE443B3C47ADC0559F5D21DE /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -355,22 +447,22 @@
 		};
 		C6CDA4B6FD66A7F05D1ACD64 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Telecmux/Telecmux.entitlements; CODE_SIGN_STYLE = Automatic; INFOPLIST_FILE = Telecmux/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("","@executable_path/Frameworks",); PRODUCT_BUNDLE_IDENTIFIER = com.telecmux.app; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; TARGETED_DEVICE_FAMILY = 1; VERSIONING_SYSTEM = "apple-generic"; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.5; };
+			buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Telecmux/Telecmux.entitlements; CODE_SIGN_STYLE = Automatic; INFOPLIST_FILE = Telecmux/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("","@executable_path/Frameworks",); PRODUCT_BUNDLE_IDENTIFIER = com.telecmux.teleorca; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; TARGETED_DEVICE_FAMILY = 1; VERSIONING_SYSTEM = "apple-generic"; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.5; };
 			name = Debug;
 		};
 		C3D81280F6567D74515A67A7 /* Release */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Telecmux/Telecmux.entitlements; CODE_SIGN_STYLE = Automatic; INFOPLIST_FILE = Telecmux/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("","@executable_path/Frameworks",); PRODUCT_BUNDLE_IDENTIFIER = com.telecmux.app; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; TARGETED_DEVICE_FAMILY = 1; VERSIONING_SYSTEM = "apple-generic"; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.5; };
+			buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Telecmux/Telecmux.entitlements; CODE_SIGN_STYLE = Automatic; INFOPLIST_FILE = Telecmux/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("","@executable_path/Frameworks",); PRODUCT_BUNDLE_IDENTIFIER = com.telecmux.teleorca; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; TARGETED_DEVICE_FAMILY = 1; VERSIONING_SYSTEM = "apple-generic"; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.5; };
 			name = Release;
 		};
 		621385DDFDB50DB5DC3C7AFD /* Debug */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.telecmux.TelecmuxTests; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Telecmux.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Telecmux"; };
+			buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.telecmux.TeleOrcaTests; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TeleOrca.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TeleOrca"; };
 			name = Debug;
 		};
 		0472651C93A265996FEFE4D2 /* Release */ = {
 			isa = XCBuildConfiguration;
-			buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.telecmux.TelecmuxTests; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Telecmux.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Telecmux"; };
+			buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = com.telecmux.TeleOrcaTests; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TeleOrca.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TeleOrca"; };
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
@@ -379,7 +471,7 @@
 		CB7CBE0C3B42E7D081FECC31 /* Build configuration list for PBXProject "Telecmux" */ = {
 			isa = XCConfigurationList; buildConfigurations = (E95DB3DDB35DB25437EE0C0B /* Debug */,9584AF23772D44B73CAE1DEA /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
 		};
-		E850913E5F419DF1836B1B18 /* Build configuration list for PBXNativeTarget "Telecmux" */ = {
+		E850913E5F419DF1836B1B18 /* Build configuration list for PBXNativeTarget "TeleOrca" */ = {
 			isa = XCConfigurationList; buildConfigurations = (C6CDA4B6FD66A7F05D1ACD64 /* Debug */,C3D81280F6567D74515A67A7 /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
 		};
 		48EA9C817F74F26250070E59 /* Build configuration list for PBXNativeTarget "TelecmuxTests" */ = {

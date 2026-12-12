@@ -1,53 +1,90 @@
-# Telecmux
+# TeleOrca
 
-An iOS remote for [cmux](https://cmux.com).
+An iOS chat app for the bots in Orca, built from Telecmux.
 
-Reach into your Mac's panes, see what your AI agents are waiting on, and answer
-in one tap from your phone.
+Open it and you see your Mac's Orca bots like contacts in a messaging app:
+who said what last, who is working, who needs you. Tap one to talk to it.
+
+| Bots | Chat | A question | Worktrees |
+|---|---|---|---|
+| ![](docs/teleorca/01-bots.png) | ![](docs/teleorca/02-chat.png) | ![](docs/teleorca/03-question.png) | ![](docs/teleorca/04-worktrees.png) |
+
+The bots and conversations in these pictures are invented.
 
 ## What it does
 
-- Connects to a Mac over SSH and drives cmux through its native CLI
-- Lists workspaces, panes, and pending agent notifications
-- Streams `read-screen` content per pane (polled, ~1.5s cadence)
-- Ribbon soft-keys for one-tap replies to Claude Code prompts (`1` `2` `3` `↵` `esc`)
-- Free-text input bar for arbitrary messages
-- Voice input via Super Whisper integration
-- Workspace switcher (query-only — does not steal cmux's GUI focus)
-- iCloud Drive sync of host configuration across devices (planned)
+- Lists the Mac's Orca bots with last message, time and state (Working, Needs you)
+- Opens a bot's Home Chat; a bot with several chats gets a chat switcher
+- Shows messages as bubbles with Markdown (lists, tables, code). Tool calls and
+  mail between agents fold into one line each
+- Sends text as the owner, typed or by voice. A message to a busy bot is queued;
+  hold the send button to put it into the running turn instead
+- Keeps worktrees, terminals and other agents' chats behind the folder button.
+  Terminals show the rendered screen with a plain text input
+- Still supports cmux: pick "cmux" as the app when adding a Mac
 
-Not a general-purpose terminal emulator. Built for the specific workflow of
-running parallel AI coding agents on a Mac and reaching back to them from a
-phone when they need input.
+It runs the Orca CLI on the Mac over SSH. There is no server in between.
+
+## Limits
+
+These come from what the Orca CLI offers (checked with 1.4.301):
+
+- **Question cards cannot be answered from the phone.** The app shows the
+  question and "Needs you", but the answer has to be given in Orca. Messages
+  sent meanwhile wait until then.
+- History is the newest 100 entries of a chat, and carries no times.
+- A bot without an open chat is listed but cannot be opened.
+- There are no push notifications; the app refreshes while it is open.
+- A terminal shows its current screen only, without scrollback.
 
 ## Requirements
 
 - iOS 17+
-- A Mac running cmux ≥ 0.64
-- SSH access to that Mac (key auth)
-- cmux `Settings → Automation → Socket control mode = "Automation mode"` (see `spec.md` §1.5)
+- A Mac with Orca in /Applications, open
+- SSH access to that Mac with a key:
+  1. System Settings > General > Sharing > **Remote Login** on
+  2. The phone's public key in `~/.ssh/authorized_keys`
 
-`scripts/cmux-probe.sh ssh user@mac` validates the end-to-end path before you
-install the app.
+Orca itself needs no settings. `scripts/orca-probe.sh user@mac` checks the
+whole path before you install.
+
+## Orca commands used
+
+| Screen | Command |
+|---|---|
+| Bot list | `orca bot list`, `orca worktree ps`, `orca agent list` (one SSH call) |
+| Chat switcher | `orca bot chats --bot <name>` |
+| History | `orca agent read <id> --limit <n>` |
+| Send | `orca agent send <id> --text <text>` (`--now` for the running turn) |
+| Worktrees | `orca worktree ps`, `orca terminal list`, `orca agent list` |
+| Terminal | `orca terminal read --screen`, `orca terminal send --enter` |
+
+A chat's id in `bot chats` is its Orca session id, so the `agent` commands work
+on it, also when the agent's process is not running.
 
 ## Architecture
 
 | Concern | Choice |
 |---|---|
-| Language | Swift 6 / SwiftUI |
-| SSH | [Citadel](https://github.com/orlandos-nl/Citadel) (SwiftNIO SSH) |
-| cmux transport | `ssh` exec channel calling `cmux <subcommand>` over JSON |
-| Persistence | JSON in iCloud Drive container, local fallback |
-| Key storage | iOS Keychain |
+| Language | Swift / SwiftUI |
+| SSH | [Citadel](https://github.com/orlandos-nl/Citadel), one connection per Mac |
+| Chats | `ChatBackend`, implemented by `OrcaBackend` |
+| Terminals | `RemoteBackend`, implemented by `OrcaBackend` and `CmuxBackend` |
+| Persistence | JSON in the iCloud container `iCloud.com.telecmux.teleorca`, local fallback |
+| Keys | iOS Keychain |
+| Icons | Subset of Symbols Nerd Font, named in `Theme/Icons.swift` |
 
-See `spec.md` for the full design.
+Bundle id `com.telecmux.teleorca` and URL scheme `teleorca://`, so it installs
+alongside Telecmux. `spec.md` describes the original cmux design.
 
 ## Build
 
 ```bash
 cd Telecmux
-xcodebuild -project Telecmux.xcodeproj -scheme Telecmux \
+xcodebuild -project Telecmux.xcodeproj -scheme TeleOrca \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
+xcodebuild test -project Telecmux.xcodeproj -scheme TeleOrca \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
 For device install with your own signing:
@@ -56,23 +93,25 @@ For device install with your own signing:
 TEAM_ID=<your 10-char Apple Developer Team ID>
 DEVICE_ID=$(xcrun xctrace list devices 2>&1 | grep -i iphone | head -1 | grep -oE '\([^)]+\)$' | tr -d '()')
 
-xcodebuild -project Telecmux.xcodeproj -scheme Telecmux \
+xcodebuild -project Telecmux.xcodeproj -scheme TeleOrca \
   -destination "id=$DEVICE_ID" \
   -allowProvisioningUpdates \
   DEVELOPMENT_TEAM=$TEAM_ID \
-  PRODUCT_BUNDLE_IDENTIFIER=com.yourname.telecmux \
   build
 ```
 
+The iCloud container `iCloud.com.telecmux.teleorca` must exist for your team
+(`-allowProvisioningUpdates` registers it on first signed build).
+
 ## Voice input
 
-The mic ribbon button opens an in-app sheet that uses `SFSpeechRecognizer`
+The mic button next to the message field opens an in-app sheet that uses `SFSpeechRecognizer`
 for live, on-device transcription (no API calls, no API keys). Recognition
 language follows the device's current locale.
 
 ## Credits & Inspiration
 
-Telecmux's ribbon soft-key UX and the Host/Session two-tier data model are
+TeleOrca builds on Telecmux. Telecmux was
 inspired by **[gotoplanb/Hermit](https://github.com/gotoplanb/Hermit)** — an
 iOS SSH client built for the tmux + Claude Code workflow. Telecmux is not a
 fork; the codebase was written from scratch and the cmux integration,
@@ -88,3 +127,4 @@ Built on:
   Telecmux remotes
 - [Citadel](https://github.com/orlandos-nl/Citadel) — Swift SSH library
 - [SwiftNIO](https://github.com/apple/swift-nio) — networking foundation
+- [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) — icon font (a subset is bundled)

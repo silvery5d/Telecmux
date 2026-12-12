@@ -1,0 +1,457 @@
+{
+  "id": "01b1d1e1-7544-5054-bb84-c2142cb10ce2",
+  "ok": true,
+  "result": {
+    "worktrees": [
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:ff77cdf2-a4b5-51fd-9a1e-1f8d5838309f",
+        "repoId": "folder-workspace:5bc0252a-a1c8-5586-a418-7c53994dee67",
+        "hostId": "local",
+        "repo": "Bots",
+        "path": "/Users/dev/.orca/bots/garden",
+        "branch": "",
+        "isArchived": false,
+        "isMainWorktree": false,
+        "hasHostSidebarActivity": true,
+        "defaultBranch": false,
+        "bot": "Garden Planner",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "childWorktreeIds": [],
+        "displayName": "Garden Planner",
+        "workspaceStatus": "in-progress",
+        "sortOrder": 1796891891449,
+        "lastActivityAt": 1797007709880,
+        "createdAt": 1796891891449,
+        "creatorProvenance": {
+          "kind": "host"
+        },
+        "linkedIssue": null,
+        "linkedPR": null,
+        "linkedLinearIssue": null,
+        "linkedGitLabMR": null,
+        "linkedGitLabIssue": null,
+        "linkedItems": [],
+        "comment": "",
+        "isPinned": false,
+        "isActive": false,
+        "unread": false,
+        "liveTerminalCount": 0,
+        "hasAttachedPty": false,
+        "unverifiableTerminalCount": 0,
+        "lastOutputAt": null,
+        "preview": "",
+        "status": "inactive",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session-f7ea81cd-aa67-5f7a-809e-50af464a5e8a:5c07b00d-fbaf-50a3-aa4f-997a481bdb01",
+            "address": "orca_session_id:f7ea81cd-aa67-5f7a-809e-50af464a5e8a",
+            "orcaSessionId": "f7ea81cd-aa67-5f7a-809e-50af464a5e8a",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "claude",
+            "prompt": "sample prompt",
+            "taskTitle": null,
+            "displayName": null,
+            "conversationName": "sample conversationName",
+            "lastAssistantMessage": null,
+            "toolName": null,
+            "toolInput": null,
+            "interrupted": false,
+            "mainAgent": {
+              "state": "done",
+              "outcome": "failure",
+              "stateStartedAt": 1796915334282
+            },
+            "stateStartedAt": 1796915334282,
+            "updatedAt": 1797017071055,
+            "children": [],
+            "subagentObservation": "unverifiable"
+          },
+          {
+            "paneKey": "structured-agent-session-526c1aca-7029-5ba9-a93e-3560870ceb25:b96c8db1-fd84-53cd-bd8e-dbaffe8887b4",
+            "address": "orca_session_id:526c1aca-7029-5ba9-a93e-3560870ceb25",
+            "orcaSessionId": "526c1aca-7029-5ba9-a93e-3560870ceb25",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "claude",
+            "prompt": "sample prompt",
+            "taskTitle": null,
+            "displayName": null,
+            "conversationName": "sample conversationName",
+            "lastAssistantMessage": "sample lastAssistantMessage",
+            "toolName": null,
+            "toolInput": null,
+            "interrupted": false,
+            "mainAgent": {
+              "state": "done",
+              "outcome": "success",
+              "stateStartedAt": 1797040622835
+            },
+            "stateStartedAt": 1797040622835,
+            "updatedAt": 1797040622835,
+            "children": [],
+            "structuredHostOwned": true,
+            "subagentObservation": "live"
+          }
+        ],
+        "sidebarStatus": "done",
+        "terminalVerdict": "none",
+        "environment": {
+          "id": "local",
+          "name": "local"
+        },
+        "parent": null,
+        "address": {
+          "environment": "local",
+          "worktree": "folder:ff77cdf2-a4b5-51fd-9a1e-1f8d5838309f",
+          "line": "sample line"
+        }
+      },
+      {
+        "workspaceKind": "folder-workspace",
+        "worktreeId": "folder:66e1b63e-842e-590d-b775-f5ae71af875c",
+        "repoId": "folder-workspace:5bc0252a-a1c8-5586-a418-7c53994dee67",
+        "hostId": "local",
+        "repo": "Bots",
+        "path": "/Users/dev/.orca/bots/recipe",
+        "branch": "",
+        "isArchived": false,
+        "isMainWorktree": false,
+        "hasHostSidebarActivity": true,
+        "defaultBranch": false,
+        "bot": "Recipe Bot",
+        "botHome": true,
+        "parentWorktreeId": null,
+        "childWorktreeIds": [],
+        "displayName": "Recipe Bot",
+        "workspaceStatus": "in-progress",
+        "sortOrder": 1796894281303,
+        "lastActivityAt": 1797001803738,
+        "createdAt": 1796894281303,
+        "creatorProvenance": {
+          "kind": "host"
+        },
+        "linkedIssue": null,
+        "linkedPR": null,
+        "linkedLinearIssue": null,
+        "linkedGitLabMR": null,
+        "linkedGitLabIssue": null,
+        "linkedItems": [],
+        "comment": "",
+        "isPinned": false,
+        "isActive": false,
+        "unread": false,
+        "liveTerminalCount": 0,
+        "hasAttachedPty": false,
+        "unverifiableTerminalCount": 0,
+        "lastOutputAt": null,
+        "preview": "",
+        "status": "inactive",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session-1e789d7b-5267-55a1-b6fb-a5a3675f6ca4:231389ff-8cdc-5b94-b64e-fa13977225e9",
+            "address": "orca_session_id:1e789d7b-5267-55a1-b6fb-a5a3675f6ca4",
+            "orcaSessionId": "1e789d7b-5267-55a1-b6fb-a5a3675f6ca4",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "claude",
+            "prompt": "sample prompt",
+            "taskTitle": null,
+            "displayName": null,
+            "conversationName": "sample conversationName",
+            "lastAssistantMessage": "sample lastAssistantMessage",
+            "toolName": null,
+            "toolInput": null,
+            "interrupted": false,
+            "mainAgent": {
+              "state": "done",
+              "outcome": "success",
+              "stateStartedAt": 1797001803722
+            },
+            "stateStartedAt": 1797001803722,
+            "updatedAt": 1797018628562,
+            "children": [],
+            "subagentObservation": "unverifiable"
+          }
+        ],
+        "sidebarStatus": "inactive",
+        "terminalVerdict": "none",
+        "environment": {
+          "id": "local",
+          "name": "local"
+        },
+        "parent": null,
+        "address": {
+          "environment": "local",
+          "worktree": "folder:66e1b63e-842e-590d-b775-f5ae71af875c",
+          "line": "sample line"
+        }
+      },
+      {
+        "workspaceKind": "git",
+        "worktreeId": "61ffc713-2059-52d3-ae49-bf127494debe::/Users/dev/projects/garden-app",
+        "repoId": "61ffc713-2059-52d3-ae49-bf127494debe",
+        "hostId": "local",
+        "identity": {
+          "key": "wt2:local:e8ad0a13-483c-5c60-ae39-494fd157433f",
+          "executionHostId": "local",
+          "instanceId": "e8ad0a13-483c-5c60-ae39-494fd157433f"
+        },
+        "terminalPlatform": "darwin",
+        "repo": "garden-app",
+        "path": "/Users/dev/projects/garden-app",
+        "branch": "refs/heads/feature/watering",
+        "isArchived": false,
+        "isMainWorktree": false,
+        "hasHostSidebarActivity": true,
+        "defaultBranch": false,
+        "bot": "Garden Planner",
+        "worktreeInstanceId": "e8ad0a13-483c-5c60-ae39-494fd157433f",
+        "parentWorktreeId": null,
+        "childWorktreeIds": [],
+        "workspaceLineage": {
+          "parentWorkspaceKey": "folder:bf844964-28ce-538f-b7d2-e9e8610ac1ce",
+          "parentInstanceId": "bf844964-28ce-538f-b7d2-e9e8610ac1ce",
+          "childInstanceId": "e8ad0a13-483c-5c60-ae39-494fd157433f"
+        },
+        "displayName": "garden-app",
+        "workspaceStatus": "in-progress",
+        "sortOrder": 1797005956371,
+        "lastActivityAt": 1797041332615,
+        "createdAt": 1797005956371,
+        "creatorProvenance": {
+          "kind": "host"
+        },
+        "linkedIssue": null,
+        "linkedPR": {
+          "number": 1,
+          "state": "draft",
+          "title": "sample title",
+          "url": "sample url",
+          "checksStatus": "sample checksStatus",
+          "checksSummary": {
+            "state": "none",
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "cancelled": 0,
+            "pending": 0,
+            "neutral": 0
+          }
+        },
+        "linkedLinearIssue": null,
+        "linkedGitLabMR": null,
+        "linkedGitLabIssue": null,
+        "linkedItems": [],
+        "comment": "",
+        "isPinned": false,
+        "isActive": false,
+        "unread": false,
+        "liveTerminalCount": 0,
+        "hasAttachedPty": false,
+        "unverifiableTerminalCount": 0,
+        "lastOutputAt": null,
+        "preview": "",
+        "status": "working",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session-0a6f6329-58d9-5b15-85d9-e5ab2f1042ba:972ca8ba-1914-558a-bd11-cbe36cd26e45",
+            "address": "orca_session_id:0a6f6329-58d9-5b15-85d9-e5ab2f1042ba",
+            "orcaSessionId": "0a6f6329-58d9-5b15-85d9-e5ab2f1042ba",
+            "parentPaneKey": "structured-agent-session-e3de7b2b-da7e-5d2c-9c62-6acb442f250c:afb4c2fb-52d7-5693-ac13-5edcf3bdb3e8",
+            "state": "working",
+            "agentType": "claude",
+            "prompt": "sample prompt",
+            "taskTitle": "sample taskTitle",
+            "displayName": "sample displayName",
+            "conversationName": "sample conversationName",
+            "lastAssistantMessage": "sample lastAssistantMessage",
+            "toolName": "sample toolName",
+            "toolInput": "sample toolInput",
+            "interrupted": false,
+            "mainAgent": {
+              "state": "working",
+              "stateStartedAt": 1797041129868
+            },
+            "stateStartedAt": 1797041129868,
+            "updatedAt": 1797041856049,
+            "children": [],
+            "structuredHostOwned": true,
+            "subagentObservation": "live"
+          },
+          {
+            "paneKey": "structured-agent-session-b1f7cb8e-c9db-540d-8549-c4d7afcba7e0:a94f909f-372c-511c-8363-947852865e38",
+            "address": "orca_session_id:b1f7cb8e-c9db-540d-8549-c4d7afcba7e0",
+            "orcaSessionId": "b1f7cb8e-c9db-540d-8549-c4d7afcba7e0",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "claude",
+            "prompt": "sample prompt",
+            "taskTitle": null,
+            "displayName": null,
+            "conversationName": "sample conversationName",
+            "lastAssistantMessage": "sample lastAssistantMessage",
+            "toolName": null,
+            "toolInput": null,
+            "interrupted": false,
+            "mainAgent": {
+              "state": "done",
+              "outcome": "success",
+              "stateStartedAt": 1797041335123
+            },
+            "stateStartedAt": 1797041335123,
+            "updatedAt": 1797041335123,
+            "children": [],
+            "structuredHostOwned": true,
+            "subagentObservation": "live"
+          }
+        ],
+        "sidebarStatus": "working",
+        "terminalVerdict": "none",
+        "environment": {
+          "id": "local",
+          "name": "local"
+        },
+        "parent": {
+          "state": "known",
+          "selector": "folder:bf844964-28ce-538f-b7d2-e9e8610ac1ce",
+          "environment": {
+            "id": "local",
+            "name": "local"
+          },
+          "address": {
+            "environment": "local",
+            "worktree": "folder:bf844964-28ce-538f-b7d2-e9e8610ac1ce",
+            "line": "sample line"
+          }
+        },
+        "address": {
+          "environment": "local",
+          "worktree": "identity:wt2:local:e8ad0a13-483c-5c60-ae39-494fd157433f",
+          "line": "sample line"
+        }
+      },
+      {
+        "workspaceKind": "git",
+        "worktreeId": "3687f9f8-bef1-5620-a096-8c856b0f5252::/Users/dev/projects/garden-app",
+        "repoId": "3687f9f8-bef1-5620-a096-8c856b0f5252",
+        "hostId": "local",
+        "identity": {
+          "key": "wt2:local:f0bb04d4-3820-5a80-b697-af332eec6637",
+          "executionHostId": "local",
+          "instanceId": "f0bb04d4-3820-5a80-b697-af332eec6637"
+        },
+        "terminalPlatform": "darwin",
+        "repo": "notes",
+        "path": "/Users/dev/projects/notes",
+        "branch": "refs/heads/main",
+        "isArchived": false,
+        "isMainWorktree": true,
+        "hasHostSidebarActivity": true,
+        "defaultBranch": true,
+        "worktreeInstanceId": "f0bb04d4-3820-5a80-b697-af332eec6637",
+        "parentWorktreeId": null,
+        "childWorktreeIds": [],
+        "workspaceLineage": null,
+        "displayName": "main",
+        "workspaceStatus": "in-progress",
+        "sortOrder": 1796870808680,
+        "lastActivityAt": 1797007702510,
+        "linkedIssue": null,
+        "linkedPR": null,
+        "linkedLinearIssue": null,
+        "linkedGitLabMR": null,
+        "linkedGitLabIssue": null,
+        "linkedItems": [],
+        "comment": "",
+        "isPinned": false,
+        "isActive": false,
+        "unread": false,
+        "liveTerminalCount": 4,
+        "hasAttachedPty": true,
+        "unverifiableTerminalCount": 0,
+        "lastOutputAt": 1797000771837,
+        "preview": "sample preview",
+        "status": "working",
+        "agents": [
+          {
+            "paneKey": "structured-agent-session-cfd4660f-30f1-5abf-bf96-d4d22f40d86d:4906704b-e3c6-5194-aa53-6ce4ea14a2af",
+            "address": "orca_session_id:cfd4660f-30f1-5abf-bf96-d4d22f40d86d",
+            "orcaSessionId": "cfd4660f-30f1-5abf-bf96-d4d22f40d86d",
+            "parentPaneKey": null,
+            "state": "done",
+            "agentType": "claude",
+            "prompt": "sample prompt",
+            "taskTitle": null,
+            "displayName": null,
+            "conversationName": "sample conversationName",
+            "lastAssistantMessage": "sample lastAssistantMessage",
+            "toolName": null,
+            "toolInput": null,
+            "interrupted": false,
+            "mainAgent": {
+              "state": "done",
+              "outcome": "success",
+              "stateStartedAt": 1796870854945
+            },
+            "stateStartedAt": 1796870854945,
+            "updatedAt": 1796870854961,
+            "children": [],
+            "subagentObservation": "unverifiable"
+          },
+          {
+            "paneKey": "structured-agent-session-91da5fd2-b44e-5edd-b411-d822e61b8052:e0bbc790-45d0-512e-8511-09d81fe2dab8",
+            "address": "orca_session_id:91da5fd2-b44e-5edd-b411-d822e61b8052",
+            "orcaSessionId": "91da5fd2-b44e-5edd-b411-d822e61b8052",
+            "parentPaneKey": "structured-agent-session-526c1aca-7029-5ba9-a93e-3560870ceb25:b96c8db1-fd84-53cd-bd8e-dbaffe8887b4",
+            "state": "working",
+            "agentType": "claude",
+            "prompt": "sample prompt",
+            "taskTitle": "sample taskTitle",
+            "displayName": "sample displayName",
+            "conversationName": "sample conversationName",
+            "lastAssistantMessage": "sample lastAssistantMessage",
+            "toolName": "sample toolName",
+            "toolInput": "sample toolInput",
+            "interrupted": false,
+            "mainAgent": {
+              "state": "working",
+              "stateStartedAt": 1797040619831
+            },
+            "stateStartedAt": 1797040619831,
+            "updatedAt": 1797041456478,
+            "children": [],
+            "structuredHostOwned": true,
+            "subagentObservation": "live"
+          }
+        ],
+        "sidebarStatus": "working",
+        "terminalVerdict": "live",
+        "environment": {
+          "id": "local",
+          "name": "local"
+        },
+        "parent": null,
+        "address": {
+          "environment": "local",
+          "worktree": "identity:wt2:local:f0bb04d4-3820-5a80-b697-af332eec6637",
+          "line": "sample line"
+        }
+      }
+    ],
+    "hostScope": {
+      "hostIds": [
+        "sample hostIds"
+      ],
+      "omittedHostIds": []
+    },
+    "totalCount": 27,
+    "truncated": false,
+    "installationId": "49fa3490-a06a-54cb-8840-4e95c6ec6068"
+  },
+  "_meta": {
+    "runtimeId": "97ec1053-efb2-552c-bca1-8a0a0d8cc0ee"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "a97a3a7c-7938-55c2-b735-8554d02caff2",
+  "ok": true,
+  "result": {
+    "agents": [
+      {
+        "orcaSessionId": "1e789d7b-5267-55a1-b6fb-a5a3675f6ca4",
+        "kind": "chat",
+        "agent": "claude",
+        "state": "working",
+        "worktreeId": "folder:66e1b63e-842e-590d-b775-f5ae71af875c",
+        "workspace": "Recipe Bot",
+        "hostId": "local",
+        "paneKey": "structured-agent-session-1e789d7b-5267-55a1-b6fb-a5a3675f6ca4:231389ff-8cdc-5b94-b64e-fa13977225e9",
+        "title": "Chat in Recipe Bot",
+        "lastAssistantMessage": "**Done.** The tomato bed is planned, see [the list](item:3).",
+        "updatedAt": 1797000003000
+      },
+      {
+        "orcaSessionId": "f7ea81cd-aa67-5f7a-809e-50af464a5e8a",
+        "kind": "chat",
+        "agent": "claude",
+        "state": "waiting",
+        "worktreeId": "folder:ff77cdf2-a4b5-51fd-9a1e-1f8d5838309f",
+        "workspace": "Garden Planner",
+        "hostId": "local",
+        "paneKey": "structured-agent-session-f7ea81cd-aa67-5f7a-809e-50af464a5e8a:5c07b00d-fbaf-50a3-aa4f-997a481bdb01",
+        "title": "Chat in Garden Planner",
+        "lastAssistantMessage": "**Done.** The tomato bed is planned, see [the list](item:3).",
+        "updatedAt": 1797000002000
+      },
+      {
+        "orcaSessionId": "526c1aca-7029-5ba9-a93e-3560870ceb25",
+        "kind": "chat",
+        "agent": "claude",
+        "state": "done",
+        "worktreeId": "folder:ff77cdf2-a4b5-51fd-9a1e-1f8d5838309f",
+        "workspace": "Garden Planner",
+        "hostId": "local",
+        "paneKey": "structured-agent-session-526c1aca-7029-5ba9-a93e-3560870ceb25:b96c8db1-fd84-53cd-bd8e-dbaffe8887b4",
+        "title": "Chat in Garden Planner",
+        "lastAssistantMessage": "**Done.** The tomato bed is planned, see [the list](item:3).",
+        "updatedAt": 1797000001000
+      },
+      {
+        "orcaSessionId": "0a6f6329-58d9-5b15-85d9-e5ab2f1042ba",
+        "kind": "chat",
+        "agent": "claude",
+        "state": "working",
+        "worktreeId": "61ffc713-2059-52d3-ae49-bf127494debe::/Users/dev/projects/garden-app",
+        "workspace": "garden-app",
+        "repo": "garden-app",
+        "hostId": "local",
+        "paneKey": "structured-agent-session-0a6f6329-58d9-5b15-85d9-e5ab2f1042ba:972ca8ba-1914-558a-bd11-cbe36cd26e45",
+        "title": "Chat in garden-app",
+        "lastAssistantMessage": "**Done.** The tomato bed is planned, see [the list](item:3).",
+        "updatedAt": 1797041856049
+      },
+      {
+        "orcaSessionId": "b1f7cb8e-c9db-540d-8549-c4d7afcba7e0",
+        "kind": "chat",
+        "agent": "claude",
+        "state": "done",
+        "worktreeId": "61ffc713-2059-52d3-ae49-bf127494debe::/Users/dev/projects/garden-app",
+        "workspace": "garden-app",
+        "repo": "garden-app",
+        "hostId": "local",
+        "paneKey": "structured-agent-session-b1f7cb8e-c9db-540d-8549-c4d7afcba7e0:a94f909f-372c-511c-8363-947852865e38",
+        "title": "Chat in garden-app",
+        "lastAssistantMessage": "**Done.** The tomato bed is planned, see [the list](item:3).",
+        "updatedAt": 1797041335123
+      }
+    ],
+    "truncated": false,
+    "hostScope": {
+      "hostIds": [
+        "sample hostIds"
+      ],
+      "omittedHostIds": []
+    }
+  },
+  "_meta": {
+    "runtimeId": "97ec1053-efb2-552c-bca1-8a0a0d8cc0ee"
+  }
+}

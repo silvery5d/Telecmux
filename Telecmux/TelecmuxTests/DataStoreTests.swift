@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import Telecmux
+@testable import TeleOrca
 
 @Suite("Backup Tests")
 struct DataStoreTests {

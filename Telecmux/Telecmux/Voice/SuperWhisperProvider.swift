@@ -5,14 +5,14 @@ import UIKit
 /// [Super Whisper](https://superwhisper.com) iOS app via URL scheme.
 ///
 /// Wire shape:
-///   we open  `superwhisper://transcribe?callback=telecmux://voice-callback`
-///   it sends `telecmux://voice-callback?text=<percent-encoded-transcript>`
+///   we open  `superwhisper://transcribe?callback=teleorca://voice-callback`
+///   it sends `teleorca://voice-callback?text=<percent-encoded-transcript>`
 ///   our `App.onOpenURL` picks that up and feeds `VoiceInputCoordinator`.
 enum SuperWhisperProvider {
     /// Super Whisper's launch URL.
     static let scheme = "superwhisper"
     /// What we ask Super Whisper to call back into when it's done.
-    static let callbackURL = "telecmux://voice-callback"
+    static let callbackURL = "teleorca://voice-callback"
 
     /// `true` iff Super Whisper is installed on the device.
     static var isAvailable: Bool {
