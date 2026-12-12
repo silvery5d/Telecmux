@@ -1,0 +1,48 @@
+{
+  "id": "e2eebbf4-6230-5280-9723-5ac6167a6a32",
+  "ok": true,
+  "result": {
+    "bots": [
+      {
+        "id": "150fb615-bbab-50a8-b81b-b7643fc1b338",
+        "name": "Garden Planner",
+        "agent": "claude",
+        "paused": false,
+        "linked": [],
+        "specialty": "Invented bot for tests.",
+        "chats": {
+          "count": 2,
+          "home": true
+        }
+      },
+      {
+        "id": "afb5caf0-a0ac-58ff-bef0-3130ede15482",
+        "name": "Recipe Bot",
+        "agent": "claude",
+        "paused": false,
+        "linked": [],
+        "specialty": "Invented bot for tests.",
+        "chats": {
+          "count": 1,
+          "home": true
+        }
+      },
+      {
+        "id": "62660d4d-2eeb-5f55-a357-efef42f00c60",
+        "name": "Travel Scout",
+        "agent": "claude",
+        "paused": false,
+        "linked": [],
+        "specialty": "Invented bot for tests.",
+        "chats": {
+          "count": 1,
+          "home": true
+        }
+      }
+    ],
+    "unreachable": []
+  },
+  "_meta": {
+    "runtimeId": "97ec1053-efb2-552c-bca1-8a0a0d8cc0ee"
+  }
+}

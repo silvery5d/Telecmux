@@ -1,0 +1,33 @@
+{
+  "id": "2faee59c-ee4e-5bc4-a2ca-c213088f260c",
+  "ok": true,
+  "result": {
+    "bot": "Garden Planner",
+    "chats": [
+      {
+        "id": "526c1aca-7029-5ba9-a93e-3560870ceb25",
+        "title": "Seed order",
+        "lastActivityAt": 1797040622835,
+        "lastAsked": "What should I plant in May?",
+        "lastSaid": "Tomatoes and basil.",
+        "home": false,
+        "self": false,
+        "closed": false
+      },
+      {
+        "id": "f7ea81cd-aa67-5f7a-809e-50af464a5e8a",
+        "title": "Home",
+        "lastActivityAt": 1796915334282,
+        "lastAsked": "What should I plant in May?",
+        "lastSaid": "Tomatoes and basil.",
+        "home": true,
+        "homeOf": "sample homeOf",
+        "self": false,
+        "closed": false
+      }
+    ]
+  },
+  "_meta": {
+    "runtimeId": "97ec1053-efb2-552c-bca1-8a0a0d8cc0ee"
+  }
+}
