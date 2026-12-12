@@ -7,73 +7,41 @@ import os
 
 private let logger = Logger(subsystem: "com.telecmux.teleorca", category: "SSH")
 
-/// Owns a long-lived non-interactive SSH session to a single Host.
-///
-/// Telecmux drives cmux through short `cmux <subcommand>` exec calls — we
-/// don't open a PTY. Each Pane view creates its own manager, connects, then
-/// fires `exec()` on user actions and on the polling timer.
-///
-/// All state mutations happen on the main actor so views can read directly.
+/// Owns one SSH session to a host and runs short commands on it. No PTY.
+/// `HostLink` decides when to connect and reconnect.
 @MainActor
-@Observable
 final class SSHConnectionManager {
-
-    enum State: Equatable {
-        case idle
-        case connecting
-        case ready
-        case failed(String)
-    }
-
-    /// What's happening right now. Views render based on this.
-    private(set) var state: State = .idle
-
     private var client: SSHClient?
 
-    // MARK: - public API
-
-    /// Open an exec-only SSH session. Idempotent — re-calling while already
-    /// connected is a no-op so views can `await` it from `.task` without
-    /// guarding.
-    func connect(to host: Host) async {
-        if case .ready = state { return }
-        state = .connecting
-
+    /// Throws a `ConnectionProblem`. Does nothing when already connected.
+    func connect(to host: Host) async throws {
+        guard client == nil else { return }
         do {
             let auth = try buildAuthMethod(for: host)
-            let client = try await SSHClient.connect(
+            client = try await SSHClient.connect(
                 host: host.hostname,
                 port: host.port,
                 authenticationMethod: auth,
                 hostKeyValidator: .acceptAnything(),
                 reconnect: .never
             )
-            self.client = client
-            state = .ready
         } catch {
             logger.error("connect failed: \(String(describing: error))")
-            state = .failed(error.localizedDescription)
+            throw ConnectionProblem(error, host: host.hostname, port: host.port)
         }
     }
 
-    /// Compatibility name kept while older call sites migrate.
-    func connectExecOnly(host: Host) async { await connect(to: host) }
-
-    /// Run a one-shot command on the remote host and return the captured
-    /// stdout. Designed for cmux CLI calls that return quickly; not for
-    /// streaming.
+    /// Runs a one-shot command and returns its stdout.
     func exec(_ command: String) async throws -> String {
         guard let client else { throw Failure.notReady }
         let buffer = try await client.executeCommand(command)
         return buffer.getString(at: buffer.readerIndex, length: buffer.readableBytes) ?? ""
     }
 
-    /// Close the underlying SSH session. Safe to call multiple times.
     func disconnect() {
-        let snapshot = client
+        let old = client
         client = nil
-        state = .idle
-        Task { try? await snapshot?.close() }
+        Task { try? await old?.close() }
     }
 
     // MARK: - auth

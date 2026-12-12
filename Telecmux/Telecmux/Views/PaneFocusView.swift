@@ -36,11 +36,7 @@ struct PaneFocusView: View {
         GeometryReader { geo in
             VStack(spacing: 0) {
                 if let error = controller.sendError ?? controller.lastError {
-                    IconLabel(error, Icons.warning)
-                        .font(.footnote)
-                        .foregroundStyle(.orange)
-                        .frame(maxWidth: .infinity)
-                        .padding(6)
+                    ErrorBanner(error: error).padding(8)
                 }
                 screenView
                 inputBar

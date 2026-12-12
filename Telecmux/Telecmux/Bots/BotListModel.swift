@@ -6,7 +6,7 @@ import Observation
 final class BotListModel {
     private(set) var bots: [BotSummary] = []
     private(set) var hasLoaded = false
-    private(set) var error: String?
+    private(set) var error: RemoteBackendError?
 
     private let backend: any ChatBackend
 
@@ -19,7 +19,7 @@ final class BotListModel {
             error = nil
         } catch is CancellationError {
         } catch {
-            self.error = error.localizedDescription
+            self.error = .wrap(error)
         }
     }
 

@@ -13,6 +13,10 @@ enum Icons {
     static let warning      = "\u{f071}"  // nf-fa-triangle_exclamation
     static let question     = "\u{f059}"  // nf-fa-circle_question
     static let settings     = "\u{f013}"  // nf-fa-gear
+    static let boxChecked   = "\u{f14a}"  // nf-fa-square_check
+    static let box          = "\u{f096}"  // nf-fa-square_o
+    static let radioOn      = "\u{f192}"  // nf-fa-dot_circle_o
+    static let radioOff     = "\u{f10c}"  // nf-fa-circle_o
     static let mail         = "\u{f0e0}"  // nf-fa-envelope
     static let tools        = "\u{f0ad}"  // nf-fa-wrench
     static let plus         = "\u{f067}"  // nf-fa-plus

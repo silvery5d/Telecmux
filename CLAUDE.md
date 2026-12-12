@@ -82,6 +82,13 @@ read `TelecmuxTests/Fixtures/` via `#filePath`.
   1, so commands end in `|| true`.
 - **Chats**: `ChatBackend` (`Bots/BotModels.swift`), implemented in
   `Orca/OrcaChats.swift`. The id in `bot chats` is the `orcaSessionId`.
+- **Cards and avatars**: `Orca/OrcaBridge.swift` pipes `Resources/orca-bridge.js`
+  to Orca's bundled Node over SSH. It uses Orca's internal client module and
+  RPC methods (README, "The internal part"). Keep it isolated and fail closed
+  with code `unsupported`. Requests travel as base64 JSON, never as shell or
+  script text. `CardDesk.reply` runs only from a tap and is never retried.
+- **Connection errors**: `SSH/ConnectionProblem.swift` turns an error into
+  cause, next step and small print.
 - **Terminals**: `RemoteBackend`, implemented by `OrcaBackend` and `CmuxBackend`.
 - **History has no ids or times**: `ChatTimeline` aligns each `agent read`
   window with the last one to keep row identity, and retires pending bubbles.
@@ -100,14 +107,14 @@ Telecmux/Telecmux/
 ├── App/TelecmuxApp.swift        # @main, URL handling
 ├── Models/                      # Host, Session (saved terminals), AppSettings
 ├── Storage/                     # DataStore (iCloud + local), KeychainManager
-├── SSH/                         # SSHConnectionManager (Citadel), HostLink
+├── SSH/                         # SSHConnectionManager (Citadel), HostLink, ConnectionProblem
 ├── Theme/Icons.swift            # every icon, as Nerd Font code points
-├── Bots/                        # bot + chat models, ChatTimeline, Markdown
+├── Bots/                        # bot, chat, card models, AvatarStore, ChatTimeline, Markdown
 ├── Remote/                      # RemoteBackend, RemoteModels, RemoteController
-├── Orca/                        # OrcaCommand, OrcaModels, OrcaBackend, OrcaChats
+├── Orca/                        # OrcaCommand, OrcaModels, OrcaBackend, OrcaChats, OrcaBridge
 ├── Cmux/                        # cmux backend, CmuxScreenHighlighter
 ├── Voice/                       # voice input
-├── Resources/                   # Nerd Font subset
+├── Resources/                   # Nerd Font subset, orca-bridge.js
 └── Views/                       # HostList, BotList, Chat, PaneBoard, PaneFocus, ...
 ```
 
@@ -125,12 +132,17 @@ Telecmux/Telecmux/
   of a real Mac: fixtures keep Orca's structure with invented content, and
   screenshots run against `scripts/fake-orca.py`
   (`SIMCTL_CHILD_TELEORCA_CLI=<path>`, debug builds only).
-- Never send test messages to a real bot.
+- Never send test messages to a real bot or answer its questions.
+- Orca's mascot art belongs to Orca. Never commit or bundle it, and keep it out
+  of screenshots.
 
 ## Known Gotchas
 
 - `agent send` does not answer a pending question card, it queues behind it;
-  the Orca CLI has no command that answers one.
+  no `orca` command answers one, the bridge does.
+- Orca 1.4.301 refuses an answer with an old card id or revision but accepts an
+  old `expectedRuntimeFence`, so the bridge compares the fence itself.
+- Orca cuts an approval's `detail` at 4000 characters.
 - Mail from other agents arrives in history with the user role. `AgentMail`
   recognises it by its `──── From: ` header.
 

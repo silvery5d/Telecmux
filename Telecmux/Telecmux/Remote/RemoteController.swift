@@ -13,7 +13,7 @@ final class RemoteController {
     enum State: Equatable {
         case unknown
         case ready
-        case unreachable(String)
+        case unreachable(RemoteBackendError)
     }
 
     private(set) var state: State = .unknown
@@ -25,8 +25,8 @@ final class RemoteController {
     var selectedWorkspaceID: String?
     private(set) var screen: String = ""
     private(set) var lastScreenUpdate: Date?
-    private(set) var lastError: String?
-    private(set) var sendError: String?
+    private(set) var lastError: RemoteBackendError?
+    private(set) var sendError: RemoteBackendError?
 
     let backend: any RemoteBackend
     private var pollTask: Task<Void, Never>?
@@ -44,8 +44,7 @@ final class RemoteController {
             try await backend.probe()
             state = .ready
         } catch {
-            let ssh = (error as? RemoteBackendError)?.code == RemoteBackendError.unreachable
-            state = .unreachable((ssh ? "SSH: " : "") + error.localizedDescription)
+            state = .unreachable(.wrap(error))
         }
     }
 
@@ -62,7 +61,7 @@ final class RemoteController {
         } catch is CancellationError {
         } catch {
             logger.error("board failed: \(error.localizedDescription)")
-            lastError = error.localizedDescription
+            lastError = .wrap(error)
         }
     }
 
@@ -86,7 +85,7 @@ final class RemoteController {
         } catch is CancellationError {
         } catch {
             logger.error("readScreen failed: \(error.localizedDescription)")
-            lastError = error.localizedDescription
+            lastError = .wrap(error)
         }
     }
 
@@ -97,7 +96,7 @@ final class RemoteController {
             sendError = nil
             return true
         } catch {
-            sendError = error.localizedDescription
+            sendError = .wrap(error)
             return false
         }
     }

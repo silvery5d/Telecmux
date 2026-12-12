@@ -12,9 +12,10 @@ final class ChatModel {
     private(set) var pendingQuestion = false
     private(set) var limited = false
     private(set) var hasLoaded = false
-    private(set) var error: String?
+    private(set) var error: RemoteBackendError?
     private(set) var limit = 40
     var draft = ""
+    let cards: CardDesk
 
     private let backend: any ChatBackend
     private var requested = 0
@@ -23,6 +24,7 @@ final class ChatModel {
     init(chatID: String, backend: any ChatBackend) {
         self.chatID = chatID
         self.backend = backend
+        cards = CardDesk(chatID: chatID, backend: backend)
     }
 
     /// More history can still be requested from Orca.
@@ -43,10 +45,11 @@ final class ChatModel {
             limited = t.limited
             hasLoaded = true
             error = nil
+            await cards.refresh(pending: t.pendingQuestion)
         } catch is CancellationError {
         } catch {
             guard ticket > applied else { return }
-            self.error = error.localizedDescription
+            self.error = .wrap(error)
         }
     }
 
@@ -65,6 +68,7 @@ final class ChatModel {
     func send(_ raw: String, steer: Bool = false) async {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
+        cards.clearNotice()
         let id = timeline.addPending(text)
         do {
             let delivery = try await backend.sendMessage(text, chatID: chatID, steer: steer)
@@ -75,6 +79,12 @@ final class ChatModel {
             // Never resent automatically: it may have arrived.
             timeline.setPending(id, .unknown)
         }
+        await refresh()
+    }
+
+    /// The owner tapped an answer.
+    func reply(_ reply: CardReply, to card: AgentCard) async {
+        await cards.reply(reply, to: card)
         await refresh()
     }
 

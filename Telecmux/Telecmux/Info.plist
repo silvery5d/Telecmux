@@ -33,6 +33,8 @@
 	</array>
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>TeleOrca connects to your Mac over the local network.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>SymbolsNerdFontMono-Subset.ttf</string>

@@ -127,4 +127,7 @@ protocol ChatBackend: Sendable {
     func transcript(chatID: String, limit: Int) async throws -> ChatTranscript
     /// Sends as the owner. `steer` joins the running turn instead of queueing.
     func sendMessage(_ text: String, chatID: String, steer: Bool) async throws -> SendDelivery
+    /// Questions and approvals the agent is stopped on right now.
+    func openCards(chatID: String) async throws -> [AgentCard]
+    func reply(_ reply: CardReply, to card: AgentCard, chatID: String) async throws -> CardOutcome
 }

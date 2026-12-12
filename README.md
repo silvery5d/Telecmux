@@ -9,7 +9,7 @@ who said what last, who is working, who needs you. Tap one to talk to it.
 |---|---|---|---|
 | ![](docs/teleorca/01-bots.png) | ![](docs/teleorca/02-chat.png) | ![](docs/teleorca/03-question.png) | ![](docs/teleorca/04-worktrees.png) |
 
-The bots and conversations in these pictures are invented.
+The bots, pictures and conversations shown here are invented.
 
 ## What it does
 
@@ -17,6 +17,11 @@ The bots and conversations in these pictures are invented.
 - Opens a bot's Home Chat; a bot with several chats gets a chat switcher
 - Shows messages as bubbles with Markdown (lists, tables, code). Tool calls and
   mail between agents fold into one line each
+- Shows each bot's Orca picture, fetched from the Mac and cached on the phone
+- Answers the questions a bot stops on: single and multiple choice, several
+  questions in one card, or your own words. Approvals show the whole action
+  first and offer a one-time allow or deny
+- Says in plain words why a connection failed and what to try
 - Sends text as the owner, typed or by voice. A message to a busy bot is queued;
   hold the send button to put it into the running turn instead
 - Keeps worktrees, terminals and other agents' chats behind the folder button.
@@ -27,11 +32,14 @@ It runs the Orca CLI on the Mac over SSH. There is no server in between.
 
 ## Limits
 
-These come from what the Orca CLI offers (checked with 1.4.301):
+These come from what Orca offers (checked with 1.4.301):
 
-- **Question cards cannot be answered from the phone.** The app shows the
-  question and "Needs you", but the answer has to be given in Orca. Messages
-  sent meanwhile wait until then.
+- Approvals can only be denied, not allowed, when the app cannot be sure it
+  shows the complete action: Orca cut the text, or the card does not name the
+  tool. "Always allow" is never offered.
+- Questions on a bot's items ("Needs you" in the item list) can only be
+  answered in Orca. Orca accepts those from its own app and paired phones only.
+- A mascot's outfit is not drawn.
 - History is the newest 100 entries of a chat, and carries no times.
 - A bot without an open chat is listed but cannot be opened.
 - There are no push notifications; the app refreshes while it is open.
@@ -58,6 +66,28 @@ whole path before you install.
 | Send | `orca agent send <id> --text <text>` (`--now` for the running turn) |
 | Worktrees | `orca worktree ps`, `orca terminal list`, `orca agent list` |
 | Terminal | `orca terminal read --screen`, `orca terminal send --enter` |
+
+### The internal part
+
+Pictures and card answers have no `orca` command. For these two the app pipes
+[`orca-bridge.js`](Telecmux/Telecmux/Resources/orca-bridge.js) to Orca's own
+bundled Node over SSH. It loads the client module the `orca` command uses and
+calls the running app with the same access as that command:
+
+| For | Orca interface |
+|---|---|
+| Reading open cards | `agentSession.history`, `agentSession.item` |
+| Answering | `agentSession.respondToQuestion`, `agentSession.respondToApproval` |
+| Pictures | `~/.orca/bots/*/bot.json`, mascot files inside Orca.app, `bots.avatar.read` for uploads |
+
+This is undocumented and **an Orca update can break it**. Then cards fall back
+to "Answer this one in Orca on the Mac" with the Orca version in small print,
+and bots show their initial or the cached picture. Chatting does not depend on
+it. An answer names the card, its revision and the session state the owner saw,
+leaves only on a tap, and is never repeated: after a lost connection the app
+reads the card again and says what happened. Pairing as a phone
+(`orca pair --mobile`) was not used, because it makes Orca listen on the local
+network.
 
 A chat's id in `bot chats` is its Orca session id, so the `agent` commands work
 on it, also when the agent's process is not running.

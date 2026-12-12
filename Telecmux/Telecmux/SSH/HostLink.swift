@@ -1,5 +1,6 @@
 import Citadel
 import Foundation
+import NIOCore
 import Observation
 import os
 
@@ -17,12 +18,16 @@ final class HostLink {
     let host: Host
     private(set) var isConnected = false
 
+    let avatars: AvatarStore
     @ObservationIgnored private var chats: [String: ChatModel] = [:]
     private let ssh = SSHConnectionManager()
     private var connecting: Task<Void, Error>?
     private static let timeout: Duration = .seconds(30)
 
-    init(host: Host) { self.host = host }
+    init(host: Host) {
+        self.host = host
+        avatars = AvatarStore(hostID: host.id)
+    }
 
     nonisolated var exec: RemoteExec {
         { [self] command in try await run(command) }
@@ -50,8 +55,10 @@ final class HostLink {
         } catch {
             logger.error("exec failed: \(String(describing: error))")
             disconnect()
-            throw RemoteBackendError(message: "Lost the connection to \(host.displayName)",
-                                     code: RemoteBackendError.connectionLost)
+            throw RemoteBackendError(
+                message: "Lost the connection to \(host.displayName)",
+                code: RemoteBackendError.connectionLost,
+                problem: ConnectionProblem(error, host: host.hostname, port: host.port))
         }
     }
 
@@ -64,9 +71,11 @@ final class HostLink {
         if isConnected { return }
         if let connecting { return try await connecting.value }
         let task = Task { [ssh, host] in
-            await ssh.connect(to: host)
-            if case .failed(let reason) = ssh.state {
-                throw RemoteBackendError(message: reason, code: RemoteBackendError.unreachable)
+            do {
+                try await ssh.connect(to: host)
+            } catch {
+                let problem = ConnectionProblem(error, host: host.hostname, port: host.port)
+                throw RemoteBackendError(message: problem.cause, code: RemoteBackendError.unreachable, problem: problem)
             }
         }
         connecting = task
@@ -83,7 +92,7 @@ final class HostLink {
             group.addTask { try await work() }
             group.addTask {
                 try await Task.sleep(for: limit)
-                throw RemoteBackendError(message: "Timed out", code: RemoteBackendError.connectionLost)
+                throw ChannelError.connectTimeout(.seconds(limit.components.seconds))
             }
             defer { group.cancelAll() }
             return try await group.next()!

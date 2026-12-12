@@ -4,19 +4,20 @@ import SwiftUI
 /// a picker in the title.
 struct BotChatView: View {
     let link: HostLink
+    let botID: String
     let botName: String
     let knownChatIDs: [String]
 
     @State private var chats: [BotChat] = []
     @State private var selectedID: String?
-    @State private var loadError: String?
+    @State private var loadError: RemoteBackendError?
 
     var body: some View {
         Group {
             if let selectedID {
                 ChatView(model: link.chat(selectedID)).id(selectedID)
             } else if let loadError {
-                ConnectionHelp(message: loadError) { Task { await loadChats() } }
+                ConnectionHelp(error: loadError) { Task { await loadChats() } }
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -24,6 +25,13 @@ struct BotChatView: View {
         .navigationTitle(botName)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                HStack(spacing: 8) {
+                    Avatar(name: botName, picture: link.avatars.avatars[botID], size: 28)
+                    Text(botName).font(.headline).lineLimit(1)
+                }
+                .accessibilityElement(children: .combine)
+            }
             let open = chats.filter { !$0.isClosed }
             if open.count > 1 {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -50,12 +58,12 @@ struct BotChatView: View {
             chats = try await link.orca.chats(ofBot: botName)
             loadError = nil
             if selectedID == nil { selectedID = BotChat.preferred(in: chats)?.id }
-            if selectedID == nil { loadError = "\(botName) has no open chat. Start one in Orca on the Mac." }
+            if selectedID == nil { loadError = RemoteBackendError(message: "\(botName) has no open chat. Start one in Orca on the Mac.") }
         } catch is CancellationError {
         } catch {
             // Still reachable without the list: use the most recent chat.
             if selectedID == nil { selectedID = knownChatIDs.first }
-            if selectedID == nil { loadError = error.localizedDescription }
+            if selectedID == nil { loadError = .wrap(error) }
         }
     }
 }
@@ -73,11 +81,8 @@ struct ChatView: View {
     var body: some View {
         VStack(spacing: 0) {
             if let error = model.error {
-                IconLabel(error, Icons.warning)
-                    .font(.footnote)
-                    .foregroundStyle(.orange)
-                    .frame(maxWidth: .infinity)
-                    .padding(6)
+                ErrorBanner(error: error)
+                    .padding(8)
                     .background(.orange.opacity(0.12))
             }
             messages
@@ -104,7 +109,22 @@ struct ChatView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) {
                         historyHeader
-                        ForEach(model.timeline.items) { ChatRow(item: $0) }
+                        ForEach(model.timeline.items) { item in
+                            if case .question(let text, pending: true) = item.content {
+                                // Replaced by the live card below once loaded.
+                                if !hasLiveCards { WaitingCard(text: text, status: model.cards.status) }
+                            } else {
+                                ChatRow(item: item)
+                            }
+                        }
+                        if case .ready(let cards) = model.cards.status {
+                            ForEach(cards) { CardView(card: $0, model: model) }
+                        }
+                        if let notice = model.cards.notice {
+                            IconLabel(notice, Icons.question)
+                                .font(.footnote)
+                                .foregroundStyle(.orange)
+                        }
                         ForEach(model.timeline.pending) { PendingRow(message: $0, model: model) }
                         if model.isWorking { WorkingIndicator() }
                         Color.clear.frame(height: 1)
@@ -173,6 +193,10 @@ struct ChatView: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity)
         }
+    }
+
+    private var hasLiveCards: Bool {
+        if case .ready = model.cards.status { true } else { false }
     }
 
     // MARK: - composer
@@ -256,8 +280,8 @@ private struct ChatRow: View, Equatable {
             }
         case .tools(let calls):
             ToolActivity(calls: calls)
-        case .question(let text, let pending):
-            QuestionCard(text: text, pending: pending)
+        case .question(let text, _):
+            AnsweredQuestion(text: text)
         case .error(let text):
             IconLabel(text, Icons.warning)
                 .font(.footnote)
@@ -332,30 +356,48 @@ private struct Disclosure<Content: View>: View {
     }
 }
 
-private struct QuestionCard: View {
+private struct AnsweredQuestion: View {
     let text: String
-    let pending: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                Icon(Icons.question, size: 15).foregroundStyle(pending ? .orange : .secondary)
-                Text(pending ? "Waiting for your answer" : "Question")
-                    .font(.subheadline.weight(.semibold))
+                Icon(Icons.question, size: 15).foregroundStyle(.secondary)
+                Text("Question").font(.subheadline.weight(.semibold))
             }
             MarkdownView(text: text)
-            if pending {
-                // Orca's CLI has no way to answer these.
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(white: 0.15), in: RoundedRectangle(cornerRadius: 18))
+        .padding(.trailing, 24)
+    }
+}
+
+/// A pending question that cannot be answered here, or not yet.
+private struct WaitingCard: View {
+    let text: String
+    let status: CardDesk.Status
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Icon(Icons.question, size: 15).foregroundStyle(.orange)
+                Text("Waiting for your answer").font(.subheadline.weight(.semibold))
+            }
+            MarkdownView(text: text)
+            if case .unavailable(let reason) = status {
                 Text("Answer this one in Orca on the Mac. Messages sent from here wait until it is answered.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                Text(reason).font(.caption2).foregroundStyle(.tertiary)
+            } else {
+                ProgressView().controlSize(.small)
             }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(pending ? Color.orange.opacity(0.14) : Color(white: 0.15),
-                    in: RoundedRectangle(cornerRadius: 18))
-        .padding(.trailing, 24)
+        .background(Color.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 18))
     }
 }
 

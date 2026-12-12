@@ -24,11 +24,11 @@ struct PaneBoardView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .ready:
                 boardList
-            case .unreachable(let message):
-                if isOrca || message.hasPrefix("SSH:") {
-                    ConnectionHelp(message: message) { Task { await start() } }
+            case .unreachable(let error):
+                if isOrca || error.problem != nil {
+                    ConnectionHelp(error: error) { Task { await start() } }
                 } else {
-                    cmuxHelp(message)
+                    cmuxHelp(error.message)
                 }
             }
         }
@@ -51,7 +51,7 @@ struct PaneBoardView: View {
     private var boardList: some View {
         List {
             if let error = controller.lastError {
-                IconLabel(error, Icons.warning).font(.footnote).foregroundStyle(.orange)
+                ErrorBanner(error: error)
             }
 
             Section { workspacePicker }

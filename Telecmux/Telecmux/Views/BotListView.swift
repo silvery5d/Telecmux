@@ -16,7 +16,7 @@ struct BotListView: View {
             if model.hasLoaded {
                 list
             } else if let error = model.error {
-                ConnectionHelp(message: error) { Task { await model.refresh() } }
+                ConnectionHelp(error: error) { Task { await model.refresh() } }
             } else {
                 ProgressView("Connecting to \(link.host.displayName)")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -31,28 +31,35 @@ struct BotListView: View {
             }
         }
         .task { await model.poll() }
+        .task {
+            while !Task.isCancelled {
+                await link.avatars.refresh(fetch: link.orca.avatars)
+                try? await Task.sleep(for: .seconds(30))
+            }
+        }
     }
 
     private var list: some View {
         List {
             if let error = model.error {
-                IconLabel(error, Icons.warning)
-                    .font(.footnote)
-                    .foregroundStyle(.orange)
+                ErrorBanner(error: error)
             }
             ForEach(model.bots) { bot in
                 if bot.status == .unavailable {
-                    BotRow(bot: bot)
+                    BotRow(bot: bot, picture: link.avatars.avatars[bot.id])
                 } else {
-                    NavigationLink(value: Route.bot(link.host, name: bot.name, chatIDs: bot.chatIDs)) {
-                        BotRow(bot: bot)
+                    NavigationLink(value: Route.bot(link.host, id: bot.id, name: bot.name, chatIDs: bot.chatIDs)) {
+                        BotRow(bot: bot, picture: link.avatars.avatars[bot.id])
                     }
                 }
             }
             .alignmentGuide(.listRowSeparatorLeading) { _ in 56 }
         }
         .listStyle(.plain)
-        .refreshable { await model.refresh() }
+        .refreshable {
+            await model.refresh()
+            await link.avatars.refresh(force: true, fetch: link.orca.avatars)
+        }
         .overlay {
             if model.bots.isEmpty {
                 ContentUnavailableView {
@@ -67,10 +74,11 @@ struct BotListView: View {
 
 private struct BotRow: View {
     let bot: BotSummary
+    let picture: BotAvatar?
 
     var body: some View {
         HStack(spacing: 12) {
-            Avatar(name: bot.name)
+            Avatar(name: bot.name, picture: picture)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(bot.name)
@@ -107,24 +115,36 @@ private struct BotRow: View {
     }
 }
 
+/// A bot's picture from Orca, or its initial until there is one.
 struct Avatar: View {
     let name: String
+    var picture: BotAvatar?
     var size: CGFloat = 44
 
     private static let colors: [Color] = [.blue, .purple, .pink, .orange, .teal, .indigo, .green, .brown]
 
     var body: some View {
-        // A stable sum, not Hasher: the colour must not change per launch.
-        let seed = name.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFF }
-        Circle()
-            .fill(Self.colors[seed % Self.colors.count].gradient)
-            .frame(width: size, height: size)
-            .overlay {
-                Text(name.prefix(1).uppercased())
-                    .font(.system(size: size * 0.42, weight: .semibold))
-                    .foregroundStyle(.white)
+        Group {
+            if let picture {
+                Image(uiImage: picture.image)
+                    .resizable()
+                    .scaledToFill()
+                    .background(picture.background.map(Color.init(uiColor:)) ?? .clear)
+            } else {
+                // A stable sum, not Hasher: the colour must not change per launch.
+                let seed = name.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFF }
+                Rectangle()
+                    .fill(Self.colors[seed % Self.colors.count].gradient)
+                    .overlay {
+                        Text(name.prefix(1).uppercased())
+                            .font(.system(size: size * 0.42, weight: .semibold))
+                            .foregroundStyle(.white)
+                    }
             }
-            .accessibilityHidden(true)
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+        .accessibilityHidden(true)
     }
 }
 
@@ -162,34 +182,5 @@ enum MessageTime {
         if days == 1 { return "Yesterday" }
         if (2..<7).contains(days) { return date.formatted(.dateTime.weekday(.abbreviated)) }
         return date.formatted(.dateTime.month(.abbreviated).day())
-    }
-}
-
-/// Shown when the first load fails.
-struct ConnectionHelp: View {
-    let message: String
-    let retry: () -> Void
-
-    var body: some View {
-        VStack(spacing: 14) {
-            Icon(Icons.warning, size: 40).foregroundStyle(.orange)
-            Text("Cannot load from this Mac").font(.headline)
-            Text(message)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-            VStack(alignment: .leading, spacing: 6) {
-                Text("On the Mac, check that:").bold()
-                Text("1. Remote Login is on (System Settings, General, Sharing)")
-                Text("2. This phone's public key is in ~/.ssh/authorized_keys")
-                Text("3. Orca is installed in Applications and open")
-            }
-            .font(.footnote)
-            .padding(12)
-            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
-            Button("Try again", action: retry).buttonStyle(.borderedProminent)
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

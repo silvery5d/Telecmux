@@ -26,6 +26,8 @@ protocol RemoteBackend: Sendable {
 struct RemoteBackendError: LocalizedError, Equatable {
     let message: String
     var code: String? = nil
+    /// Set when the connection itself is the problem.
+    var problem: ConnectionProblem? = nil
 
     /// The command may or may not have run.
     static let connectionLost = "connection_lost"
@@ -33,6 +35,10 @@ struct RemoteBackendError: LocalizedError, Equatable {
     static let unreachable = "unreachable"
 
     var errorDescription: String? { message }
+
+    static func wrap(_ error: Error) -> RemoteBackendError {
+        error as? RemoteBackendError ?? RemoteBackendError(message: error.localizedDescription)
+    }
 }
 
 enum RemoteBackendFactory {

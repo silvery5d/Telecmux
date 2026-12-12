@@ -9,7 +9,7 @@ shows up and nothing is sent to one:
 
 Messages sent to it are kept in $TMPDIR/fake-orca.json; delete it to reset.
 """
-import json, os, sys, tempfile, time
+import base64, json, math, os, struct, sys, tempfile, time, zlib
 
 NOW = time.time()
 SENT = os.path.join(tempfile.gettempdir(), "fake-orca.json")
@@ -64,7 +64,7 @@ BOTS = [
         ("travel-home", "Home", [
             msg("user", "Book the train to the coast for the long weekend"),
             tool("WebFetch"), tool("AskUserQuestion", "running"),
-            {"kind": "question", "text": "The 8:10 is direct, the 9:40 is cheaper with one change. Which one?", "pending": True},
+            {"kind": "question", "text": "Which train?\nWhat should I add?", "pending": True},
         ]),
     ]),
     ("Bookkeeper", "Sorts receipts every Friday.", 60 * 26, "done", [
@@ -77,6 +77,51 @@ BOTS = [
 ]
 
 
+CARD = {"itemId": "orca:demo-card", "revision": 1, "body": {
+    "kind": "question", "question": "2 questions", "options": [], "resolution": {"state": "pending"}, "questions": [
+        {"id": "q1", "question": "Which train?", "header": "Train", "multiSelect": False, "skippable": True,
+         "freeTextQuestionId": "q1", "options": [
+             {"id": "q1:1", "label": "8:10", "description": "Direct, 2 h 40 min"},
+             {"id": "q1:2", "label": "9:40", "description": "Cheaper, one change"}]},
+        {"id": "q2", "question": "What should I add?", "header": "Extras", "multiSelect": True, "skippable": True,
+         "freeTextQuestionId": "q2", "options": [
+             {"id": "q2:1", "label": "Seat by the window"}, {"id": "q2:2", "label": "Bicycle space"}]}]}}
+
+
+def picture(hue):
+    """An invented round face, drawn here: Orca's own art stays out of the repository."""
+    n, rows = 96, []
+    body = [int(127 + 110 * math.sin(hue + i * 2.1)) for i in range(3)]
+    for y in range(n):
+        row = b"\0"
+        for x in range(n):
+            eye = min(math.hypot(x - 37, y - 52), math.hypot(x - 59, y - 52)) < 4
+            inside = math.hypot(x - 48, y - 56) < 34
+            row += bytes([40, 40, 50, 255] if eye else body + [255] if inside else [0, 0, 0, 0])
+        rows.append(row)
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", n, n, 8, 6, 0, 0, 0))
+           + chunk(b"IDAT", zlib.compress(b"".join(rows))) + chunk(b"IEND", b""))
+    return base64.b64encode(png).decode()
+
+
+def bridge(request):
+    """The requests Resources/orca-bridge.js answers on a real Mac."""
+    if request["op"] == "avatars":
+        tiles = ["#c5dfb5", "#f6e3a1", "#b3dbf4", "#f4c4cf", "#c9b8e8"]
+        return {"avatars": [{"id": "bot-" + b[0], "key": "%02x" % i, "mascot": True, "color": tiles[i],
+                             "image": picture(i * 1.3)} for i, b in enumerate(BOTS[:4])]}
+    answered = any(m["chat"] == "travel-home" for m in load())
+    if request["op"] == "cards":
+        return {"fence": 1, "cards": [] if answered else [CARD]}
+    if answered: return {"accepted": False, "code": "card_changed"}
+    with open(SENT, "w") as f:
+        json.dump(load() + [{"chat": "travel-home", "text": "(answered)", "at": NOW}], f)
+    return {"accepted": True}
+
+
 def load():
     try:
         with open(SENT) as f: return json.load(f)
@@ -87,6 +132,10 @@ def load():
 def history(chat_id, entries):
     """Base history plus sent messages; each gets an answer after 6 seconds."""
     entries, state = list(entries), None
+    if chat_id == "travel-home" and any(m["chat"] == chat_id for m in load()):
+        done = [dict(e, pending=False) if "pending" in e else dict(e, state="completed") if "state" in e else e
+                for e in entries]
+        return done + [msg("assistant", "Booked. The tickets are in your mail.")], "done"
     asking = any(e.get("pending") for e in entries)
     for m in load():
         if m["chat"] != chat_id or asking: continue
@@ -163,7 +212,7 @@ def reply(args):
         if cmd == "agent read":
             entries, new = history(cid, entries)
             out = {"orcaSessionId": cid, "kind": "chat", "entries": entries, "limited": False}
-            if state != "waiting": out["state"] = new or state
+            if new or state != "waiting": out["state"] = new or state
             return out
         sent = load() + [{"chat": cid, "text": opt(args, "--text"), "at": NOW}]
         with open(SENT, "w") as f: json.dump(sent, f)
@@ -172,6 +221,9 @@ def reply(args):
     return None
 
 
+if sys.argv[1:2] == ["bridge"]:
+    print(json.dumps({"ok": True, "orcaVersion": "fake", "result": bridge(json.loads(base64.b64decode(sys.argv[2])))}))
+    sys.exit(0)
 result = reply(sys.argv[1:])
 if result is None:
     print(json.dumps({"id": "fake", "ok": False, "error": {"code": "agent_unknown", "message": "Not in the fake"}}))

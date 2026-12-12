@@ -4,7 +4,7 @@ import SwiftUI
 enum Route: Hashable {
     /// Bots for an Orca host, the pane board for a cmux host.
     case home(Host)
-    case bot(Host, name: String, chatIDs: [String])
+    case bot(Host, id: String, name: String, chatIDs: [String])
     case chat(Host, id: String, title: String)
     case board(Host)
     case terminal(Host, RemotePane)
@@ -70,8 +70,8 @@ struct HostListView: View {
             } else {
                 PaneBoardView(link: links.link(for: host))
             }
-        case .bot(let host, let name, let chatIDs):
-            BotChatView(link: links.link(for: host), botName: name, knownChatIDs: chatIDs)
+        case .bot(let host, let id, let name, let chatIDs):
+            BotChatView(link: links.link(for: host), botID: id, botName: name, knownChatIDs: chatIDs)
         case .chat(let host, let id, let title):
             ChatView(model: links.link(for: host).chat(id))
                 .navigationTitle(title)

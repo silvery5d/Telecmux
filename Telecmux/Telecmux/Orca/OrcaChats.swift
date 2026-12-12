@@ -8,8 +8,8 @@ import Foundation
 ///   so its process does not have to be running.
 /// - `agent send` speaks as the owner. (`orchestration send --to bot:` is
 ///   mail between agents and is not used here.)
-/// - There is no CLI command that answers a question card. A message sent
-///   while one is pending is queued until somebody answers it in Orca.
+/// - No `orca` command answers a question card, and a message sent while one
+///   is pending is queued behind it. `OrcaBridge.swift` answers cards.
 extension OrcaBackend: ChatBackend {
     func bots() async throws -> [BotSummary] {
         try Self.parseBots(try await exec(OrcaCommand.botList(cli: cliPath)))

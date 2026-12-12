@@ -52,6 +52,16 @@
 		B4B4B4B4B4B4B4B4VIEW0012 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3VIEW0012 /* ChatView.swift */; };
 		B4B4B4B4B4B4B4B4TEST0002 /* OrcaChatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3TEST0002 /* OrcaChatTests.swift */; };
 		B4B4B4B4B4B4B4B4FONT0001 /* SymbolsNerdFontMono-Subset.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3FONT0001 /* SymbolsNerdFontMono-Subset.ttf */; };
+		B4B4B4B4B4B4B4B4SSHPRB01 /* ConnectionProblem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3SSHPRB01 /* ConnectionProblem.swift */; };
+		B4B4B4B4B4B4B4B4BOTS0006 /* AgentCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3BOTS0006 /* AgentCard.swift */; };
+		B4B4B4B4B4B4B4B4BOTS0007 /* CardDesk.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3BOTS0007 /* CardDesk.swift */; };
+		B4B4B4B4B4B4B4B4BOTS0008 /* AvatarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3BOTS0008 /* AvatarStore.swift */; };
+		B4B4B4B4B4B4B4B4ORCA0005 /* OrcaBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3ORCA0005 /* OrcaBridge.swift */; };
+		B4B4B4B4B4B4B4B4VIEW0013 /* ErrorViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3VIEW0013 /* ErrorViews.swift */; };
+		B4B4B4B4B4B4B4B4VIEW0014 /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3VIEW0014 /* CardView.swift */; };
+		B4B4B4B4B4B4B4B4TEST0003 /* CardAndAvatarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3TEST0003 /* CardAndAvatarTests.swift */; };
+		B4B4B4B4B4B4B4B4TEST0004 /* ConnectionProblemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3TEST0004 /* ConnectionProblemTests.swift */; };
+		B4B4B4B4B4B4B4B4BRIDGE01 /* orca-bridge.js in Resources */ = {isa = PBXBuildFile; fileRef = A3A3A3A3A3A3A3A3BRIDGE01 /* orca-bridge.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -114,6 +124,16 @@
 		A3A3A3A3A3A3A3A3VIEW0012 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
 		A3A3A3A3A3A3A3A3TEST0002 /* OrcaChatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrcaChatTests.swift; sourceTree = "<group>"; };
 		A3A3A3A3A3A3A3A3FONT0001 /* SymbolsNerdFontMono-Subset.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SymbolsNerdFontMono-Subset.ttf"; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3SSHPRB01 /* ConnectionProblem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionProblem.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3BOTS0006 /* AgentCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentCard.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3BOTS0007 /* CardDesk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDesk.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3BOTS0008 /* AvatarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarStore.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3ORCA0005 /* OrcaBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrcaBridge.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3VIEW0013 /* ErrorViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorViews.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3VIEW0014 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3TEST0003 /* CardAndAvatarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardAndAvatarTests.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3TEST0004 /* ConnectionProblemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionProblemTests.swift; sourceTree = "<group>"; };
+		A3A3A3A3A3A3A3A3BRIDGE01 /* orca-bridge.js */ = {isa = PBXFileReference; lastKnownFileType = text; path = "orca-bridge.js"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -204,6 +224,7 @@
 		7856F3F774A086F38BD22482 /* SSH */ = {
 			isa = PBXGroup;
 			children = (
+				A3A3A3A3A3A3A3A3SSHPRB01 /* ConnectionProblem.swift */,
 				A3A3A3A3A3A3A3A3SSHLNK01 /* HostLink.swift */,
 				1046FBE859BC4B08201D8384 /* SSHConnectionManager.swift */,
 			);
@@ -223,6 +244,8 @@
 		C454586A1F4E28C340BDC1AD /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				A3A3A3A3A3A3A3A3VIEW0013 /* ErrorViews.swift */,
+				A3A3A3A3A3A3A3A3VIEW0014 /* CardView.swift */,
 				A3A3A3A3A3A3A3A3VIEW0011 /* BotListView.swift */,
 				A3A3A3A3A3A3A3A3VIEW0012 /* ChatView.swift */,
 				F2435F9E8A183D6150175307 /* HostListView.swift */,
@@ -250,6 +273,7 @@
 		45B877375D6D6297BAAF2860 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				A3A3A3A3A3A3A3A3BRIDGE01 /* orca-bridge.js */,
 				A3A3A3A3A3A3A3A3FONT0001 /* SymbolsNerdFontMono-Subset.ttf */,
 			);
 			path = Resources;
@@ -258,6 +282,8 @@
 		1053437449B7D33F1E8ACD5E /* TelecmuxTests */ = {
 			isa = PBXGroup;
 			children = (
+				A3A3A3A3A3A3A3A3TEST0003 /* CardAndAvatarTests.swift */,
+				A3A3A3A3A3A3A3A3TEST0004 /* ConnectionProblemTests.swift */,
 				A3A3A3A3A3A3A3A3TEST0002 /* OrcaChatTests.swift */,
 				281571BEA9FA0A063ED80B4A /* ModelTests.swift */,
 				92006A94E8BEE3AAE62B6C19 /* HighlighterTests.swift */,
@@ -281,6 +307,7 @@
 		C1C1C1C1C1C1C1C1ORCAGRP1 /* Orca */ = {
 			isa = PBXGroup;
 			children = (
+				A3A3A3A3A3A3A3A3ORCA0005 /* OrcaBridge.swift */,
 				A3A3A3A3A3A3A3A3ORCA0004 /* OrcaChats.swift */,
 				A1A1A1A1A1A1A1A1ORCA0001 /* OrcaModels.swift */,
 				A1A1A1A1A1A1A1A1ORCA0002 /* OrcaCommand.swift */,
@@ -300,6 +327,9 @@
 		C3C3C3C3C3C3C3C3BOTSGRP1 /* Bots */ = {
 			isa = PBXGroup;
 			children = (
+				A3A3A3A3A3A3A3A3BOTS0006 /* AgentCard.swift */,
+				A3A3A3A3A3A3A3A3BOTS0007 /* CardDesk.swift */,
+				A3A3A3A3A3A3A3A3BOTS0008 /* AvatarStore.swift */,
 				A3A3A3A3A3A3A3A3BOTS0001 /* BotModels.swift */,
 				A3A3A3A3A3A3A3A3BOTS0002 /* ChatTimeline.swift */,
 				A3A3A3A3A3A3A3A3BOTS0003 /* BotListModel.swift */,
@@ -360,6 +390,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B3C4D5E6F7081920CCCCDDDD /* Assets.xcassets in Resources */,
+				B4B4B4B4B4B4B4B4BRIDGE01 /* orca-bridge.js in Resources */,
 				B4B4B4B4B4B4B4B4FONT0001 /* SymbolsNerdFontMono-Subset.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -389,6 +420,13 @@
 				B1B1B1B1B1B1B1B1B1CMUX01 /* CmuxModels.swift in Sources */,
 				B2B2B2B2B2B2B2B2B2CMUX02 /* CmuxCommand.swift in Sources */,
 				B3B3B3B3B3B3B3B3B3CMUX03 /* CmuxBackend.swift in Sources */,
+				B4B4B4B4B4B4B4B4SSHPRB01 /* ConnectionProblem.swift in Sources */,
+				B4B4B4B4B4B4B4B4BOTS0006 /* AgentCard.swift in Sources */,
+				B4B4B4B4B4B4B4B4BOTS0007 /* CardDesk.swift in Sources */,
+				B4B4B4B4B4B4B4B4BOTS0008 /* AvatarStore.swift in Sources */,
+				B4B4B4B4B4B4B4B4ORCA0005 /* OrcaBridge.swift in Sources */,
+				B4B4B4B4B4B4B4B4VIEW0013 /* ErrorViews.swift in Sources */,
+				B4B4B4B4B4B4B4B4VIEW0014 /* CardView.swift in Sources */,
 				B4B4B4B4B4B4B4B4THEME001 /* Icons.swift in Sources */,
 				B4B4B4B4B4B4B4B4SSHLNK01 /* HostLink.swift in Sources */,
 				B4B4B4B4B4B4B4B4BOTS0001 /* BotModels.swift in Sources */,
@@ -417,6 +455,8 @@
 			files = (
 				9338B8421E2ADFC2C45471BD /* ModelTests.swift in Sources */,
 				B2B2B2B2B2B2B2B2ORCATST1 /* OrcaBackendTests.swift in Sources */,
+				B4B4B4B4B4B4B4B4TEST0003 /* CardAndAvatarTests.swift in Sources */,
+				B4B4B4B4B4B4B4B4TEST0004 /* ConnectionProblemTests.swift in Sources */,
 				B4B4B4B4B4B4B4B4TEST0002 /* OrcaChatTests.swift in Sources */,
 				DFCF0B3F36E792A3642C085B /* HighlighterTests.swift in Sources */,
 				698EC92E23FFC9F980449B63 /* DataStoreTests.swift in Sources */,
