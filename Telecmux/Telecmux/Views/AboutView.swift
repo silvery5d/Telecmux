@@ -14,17 +14,18 @@ struct AboutView: View {
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
-                        Icon(Icons.chats, size: 60)
+                        Image(systemName: "terminal.fill")
+                            .font(.system(size: 64, weight: .medium))
                             .foregroundStyle(.white)
                     }
                     .frame(width: 128, height: 128)
                     .clipShape(RoundedRectangle(cornerRadius: 28))
                     .padding(.top, 40)
 
-                    Text("TeleOrca")
+                    Text("Telecmux")
                         .font(.largeTitle.bold())
 
-                    Text("Chat with your Orca bots from your phone. See who is working, who needs you, and reply.")
+                    Text("An iOS remote for cmux. Reach into your Mac's panes, see what your AI agents are waiting on, and answer in one tap.")
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -35,23 +36,23 @@ struct AboutView: View {
 
                     VStack(alignment: .leading, spacing: 16) {
                         Label {
-                            Text("Talks to Orca over SSH using its own CLI — no third party in the loop.")
+                            Text("Talks to cmux over SSH using its native CLI — no third party in the loop.")
                         } icon: {
-                            Icon(Icons.lock)
+                            Image(systemName: "lock.shield")
                                 .foregroundStyle(.green)
                         }
 
                         Label {
                             Text("Open source so you can audit exactly what runs on your device and how your SSH credentials are handled.")
                         } icon: {
-                            Icon(Icons.code, size: 14)
+                            Image(systemName: "chevron.left.forwardslash.chevron.right")
                                 .foregroundStyle(.blue)
                         }
 
                         Label {
-                            Text("Built on Telecmux; drives Orca, with cmux still supported per host.")
+                            Text("Builds on cmux by manaflow.")
                         } icon: {
-                            Icon(Icons.heart)
+                            Image(systemName: "heart")
                                 .foregroundStyle(.pink)
                         }
                     }

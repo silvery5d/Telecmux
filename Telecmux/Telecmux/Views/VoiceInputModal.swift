@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Sheet shown when the user taps the mic button. Inside:
+/// Sheet shown when the user taps the mic ribbon. Inside:
 /// - a TextEditor showing the working transcript (editable any time)
 /// - a record button that toggles `LiveTranscriber` start/stop; while
 ///   recording, partial transcripts flow into the editor live
@@ -53,7 +53,7 @@ struct VoiceInputModal: View {
                 onSend(text)
                 dismiss()
             } label: {
-                Text("Send")
+                Label("Send", systemImage: "arrow.up.circle.fill")
             }
             .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
@@ -80,15 +80,15 @@ struct VoiceInputModal: View {
         case .requestingPermission:
             Text("Requesting permission…").font(.caption2).foregroundStyle(.secondary)
         case .recording:
-            IconLabel("Recording", Icons.microphone)
+            Label("Recording", systemImage: "waveform")
                 .font(.caption2.bold())
                 .foregroundStyle(.red)
         case .denied(let msg):
-            IconLabel(msg, Icons.micOff)
+            Label(msg, systemImage: "mic.slash.fill")
                 .font(.caption2)
                 .foregroundStyle(.orange)
         case .error(let msg):
-            IconLabel(msg, Icons.warning)
+            Label(msg, systemImage: "exclamationmark.triangle.fill")
                 .font(.caption2)
                 .foregroundStyle(.orange)
                 .lineLimit(1)
@@ -107,13 +107,13 @@ struct VoiceInputModal: View {
                 Circle()
                     .fill(recording ? Color.red : Color.accentColor)
                     .frame(width: 64, height: 64)
-                Icon(recording ? Icons.stop : Icons.microphone, size: 26)
+                Image(systemName: recording ? "stop.fill" : "mic.fill")
+                    .font(.system(size: 28))
                     .foregroundStyle(.white)
             }
             .shadow(radius: recording ? 8 : 3)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(recording ? "Stop recording" : "Start recording")
         .padding(.vertical, 16)
         .frame(maxWidth: .infinity)
         .background(Color(.systemGroupedBackground))

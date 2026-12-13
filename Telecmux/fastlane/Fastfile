@@ -1,9 +1,9 @@
 default_platform(:ios)
 
 # Bundle ID + scheme + project — single source of truth for both lanes.
-BUNDLE_ID = "com.telecmux.teleorca"
+BUNDLE_ID = "com.telecmux.app"
 PROJECT   = "Telecmux.xcodeproj"
-SCHEME    = "TeleOrca"
+SCHEME    = "Telecmux"
 
 platform :ios do
   before_all do

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Global app preferences. Modeless surface from the gear icon on the
-/// host list. Currently:
+/// Global app preferences. Modeless surface from the gear icon in the
+/// SessionList toolbar. Currently:
 ///   - voice provider selection
 ///   - iCloud sync status indicator (read-only)
 ///   - About modal entry
@@ -19,7 +19,7 @@ struct SettingsView: View {
                 cloudSection
 
                 Section {
-                    Button("About TeleOrca") { showingAbout = true }
+                    Button("About Telecmux") { showingAbout = true }
                 }
             }
             .navigationTitle("Settings")
@@ -48,9 +48,9 @@ struct SettingsView: View {
         } footer: {
             switch settings.voiceProvider {
             case .none:
-                Text("The mic button records and transcribes in the app.")
+                Text("The mic ribbon button opens an empty text editor.")
             case .superWhisper:
-                Text("The mic button hands off to Super Whisper. If it isn't installed, the app transcribes instead.")
+                Text("Mic ribbon hands off to Super Whisper for transcription. If Super Whisper isn't installed, falls back to an empty editor.")
             }
         }
     }
@@ -58,13 +58,13 @@ struct SettingsView: View {
     private var cloudSection: some View {
         Section {
             HStack(spacing: 10) {
-                Icon(Icons.cloud)
+                Image(systemName: dataStore.iCloudAvailable ? "checkmark.icloud.fill" : "xmark.icloud")
                     .foregroundStyle(dataStore.iCloudAvailable ? .green : .secondary)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(dataStore.iCloudAvailable ? "Syncing via iCloud Drive" : "Local-only storage")
                         .font(.body)
                     Text(dataStore.iCloudAvailable
-                         ? "Hosts mirror to every device signed into this Apple ID."
+                         ? "Hosts and sessions mirror to every device signed into this Apple ID."
                          : "Sign in to iCloud Drive to share configuration across devices.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
