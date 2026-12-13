@@ -1,2 +1,2 @@
-app_identifier("com.telecmux.app")
+app_identifier("com.telecmux.teleorca")
 team_id(ENV["TEAM_ID"])

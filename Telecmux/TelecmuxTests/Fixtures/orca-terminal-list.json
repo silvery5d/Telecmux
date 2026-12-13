@@ -1,0 +1,59 @@
+{
+  "id": "2435ac4a-b8cf-580b-8700-c6601db49328",
+  "ok": true,
+  "result": {
+    "terminals": [
+      {
+        "handle": "term_cda2e9ed-a1f7-53b9-8c3a-3d9baf142745",
+        "ptyId": "3687f9f8-bef1-5620-a096-8c856b0f5252::/Users/dev/projects/garden-app",
+        "incarnationId": "4f62dcef-2d5b-5f6e-944a-e13190681ac1",
+        "orphaned": false,
+        "worktreeId": "61ffc713-2059-52d3-ae49-bf127494debe::/Users/dev/projects/garden-app",
+        "worktreePath": "/Users/dev/projects/garden-app",
+        "branch": "refs/heads/feature/watering",
+        "tabId": "c68ed953-7056-598d-8e80-c1318d0a849d",
+        "leafId": "d4225177-8fc1-58ec-a3c8-fb2494e77cdd",
+        "title": "..projects/garden-app",
+        "connected": true,
+        "writable": true,
+        "lastOutputAt": 1796970983934,
+        "preview": "$ echo hello\nhello\n$ ",
+        "executionHostId": "local",
+        "paneTitle": "dev server"
+      },
+      {
+        "handle": "term_220659df-83d9-50e2-83b9-e565d4ddebcf",
+        "ptyId": "3687f9f8-bef1-5620-a096-8c856b0f5252::/Users/dev/projects/garden-app",
+        "incarnationId": "466de842-460a-5f03-94f1-98b82c22be7e",
+        "orphaned": false,
+        "worktreeId": "61ffc713-2059-52d3-ae49-bf127494debe::/Users/dev/projects/garden-app",
+        "worktreePath": "/Users/dev/projects/garden-app",
+        "branch": "refs/heads/feature/watering",
+        "tabId": "bba230c6-aed5-56af-9341-3afe843db931",
+        "leafId": "83ce5066-83c2-5a99-a33d-dcfff567ed3e",
+        "title": "..projects/garden-app",
+        "connected": true,
+        "writable": true,
+        "lastOutputAt": 1796994863645,
+        "preview": "$ echo hello\nhello\n$ ",
+        "executionHostId": "local"
+      }
+    ],
+    "hostScope": {
+      "hostIds": [
+        "sample hostIds"
+      ],
+      "omittedHostIds": []
+    },
+    "topologyRevisions": {
+      "3687f9f8-bef1-5620-a096-8c856b0f5252::/Users/dev/projects/garden-app": 10,
+      "a3f5eafc-698b-5603-9194-864c9976d470::/Users/dev/projects/garden-app": 1,
+      "9d6c5f32-528b-5046-a38f-f7f131b57d7e::/Users/dev/projects/garden-app": 2
+    },
+    "totalCount": 6,
+    "truncated": false
+  },
+  "_meta": {
+    "runtimeId": "97ec1053-efb2-552c-bca1-8a0a0d8cc0ee"
+  }
+}

@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import Telecmux
+@testable import TeleOrca
 
 @Suite("Model Codable Tests")
 struct ModelTests {
@@ -19,7 +19,7 @@ struct ModelTests {
         #expect(decoded.port == host.port)
         #expect(decoded.username == host.username)
         #expect(decoded.privateKeyRef == host.privateKeyRef)
-        #expect(decoded.ribbonConfig == .cmuxAgent)
+        #expect(decoded.backend == .orca)
     }
 
     @Test func boardSessionRoundTrip() throws {

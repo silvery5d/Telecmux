@@ -1,0 +1,41 @@
+{
+  "id": "4b8edad3-8fb9-5c66-9e3a-e42c63ab97da",
+  "ok": true,
+  "result": {
+    "orcaSessionId": "b1f7cb8e-c9db-540d-8549-c4d7afcba7e0",
+    "kind": "chat",
+    "agent": "claude",
+    "source": "chat",
+    "entries": [
+      {
+        "kind": "message",
+        "role": "user",
+        "text": "This is a throwaway test chat for an app's send/receive path. Do not use any tools or read files. Reply with exactly: ready"
+      },
+      {
+        "kind": "message",
+        "role": "assistant",
+        "text": "ready"
+      },
+      {
+        "kind": "message",
+        "role": "user",
+        "text": "Throwaway test. Use the AskUserQuestion tool once to ask me: \"Tea or coffee?\" with options Tea and Coffee. Then report my answer in one line."
+      },
+      {
+        "kind": "tool",
+        "name": "AskUserQuestion",
+        "state": "running"
+      },
+      {
+        "kind": "question",
+        "text": "Tea or coffee?",
+        "pending": true
+      }
+    ],
+    "limited": false
+  },
+  "_meta": {
+    "runtimeId": "97ec1053-efb2-552c-bca1-8a0a0d8cc0ee"
+  }
+}

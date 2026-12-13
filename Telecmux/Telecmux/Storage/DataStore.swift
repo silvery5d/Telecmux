@@ -1,13 +1,13 @@
 import Foundation
 import os
 
-private let logger = Logger(subsystem: "com.telecmux.app", category: "DataStore")
+private let logger = Logger(subsystem: "com.telecmux.teleorca", category: "DataStore")
 
 /// Persists the user's Host + Session list as a single JSON file.
 ///
 /// Storage is chosen at construction:
 /// - If the iCloud Drive ubiquity container is reachable, the file lives
-///   there (`telecmux-data.json` inside `Documents/`) and is mirrored across
+///   there (`teleorca-data.json` inside `Documents/`) and is mirrored across
 ///   the user's devices.
 /// - Otherwise (no iCloud account, simulator, container unavailable), it
 ///   falls back to the app's local Documents directory.
@@ -252,8 +252,8 @@ extension DataStore {
         case cloud(URL)
         case local(URL)
 
-        static let fileName = "telecmux-data.json"
-        static let containerID = "iCloud.com.telecmux.app"
+        static let fileName = "teleorca-data.json"
+        static let containerID = "iCloud.com.telecmux.teleorca"
 
         var url: URL {
             switch self {

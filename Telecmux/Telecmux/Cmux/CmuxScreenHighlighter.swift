@@ -350,6 +350,22 @@ enum CmuxScreenHighlighter {
         return sources.compactMap { try? NSRegularExpression(pattern: $0) }
     }()
 
+    /// Shell prompts use Powerline / Nerd Font symbols the system font
+    /// cannot draw; give those characters the bundled font.
+    private static func applyNerdFont(to attr: inout AttributedString, size: CGFloat) {
+        guard attr.characters.contains(where: Icons.isNerdGlyph),
+              let font = UIFont(name: Icons.fontName, size: size) else { return }
+        for i in attr.characters.indices where Icons.isNerdGlyph(attr.characters[i]) {
+            attr[i..<attr.characters.index(after: i)].font = font
+        }
+    }
+
+    static func withNerdGlyphs(_ text: String, size: CGFloat) -> AttributedString {
+        var attr = AttributedString(text)
+        applyNerdFont(to: &attr, size: size)
+        return attr
+    }
+
     static func gridAttributed(_ text: String,
                                fontSize: CGFloat,
                                weight: UIFont.Weight = .regular,
@@ -394,6 +410,7 @@ enum CmuxScreenHighlighter {
             }
         }
 
+        applyNerdFont(to: &attr, size: fontSize)
         gridCache[cacheKey] = attr
         return attr
     }

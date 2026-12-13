@@ -1,15 +1,15 @@
 import Foundation
 
-/// Where transcribed speech comes from when the user taps the mic ribbon.
+/// Where transcribed speech comes from when the user taps the mic button.
 enum VoiceProvider: String, Codable, CaseIterable {
-    /// No transcription — open the modal with an empty text field.
+    /// Transcribe in the app.
     case none
     /// Hand off to Super Whisper via URL scheme, receive transcript on callback.
     case superWhisper
 
     var displayLabel: String {
         switch self {
-        case .none:         "Off"
+        case .none:         "Built-in"
         case .superWhisper: "Super Whisper"
         }
     }
