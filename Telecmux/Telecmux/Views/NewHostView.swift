@@ -27,7 +27,7 @@ struct NewHostView: View {
     @State private var saveFailure: String?
 
     private var canSave: Bool {
-        !displayName.isEmpty && !hostname.isEmpty && !username.isEmpty
+        !displayName.isEmpty && !hostname.trimmingCharacters(in: .whitespaces).isEmpty && !username.isEmpty
     }
 
     private var isEditing: Bool { existing != nil }

@@ -114,8 +114,9 @@ struct SecondAddressTests {
         link.networkChanged()
         let start = ContinuousClock.now
         await #expect { try await stuck.value } throws: {
-            // Not "failed": the message may have arrived.
-            ($0 as? RemoteBackendError)?.code == RemoteBackendError.connectionLost
+            // Not "failed": the message may have arrived. And not the VPN's fault.
+            let error = $0 as? RemoteBackendError
+            return error?.code == RemoteBackendError.connectionLost && error?.problem?.kind == .interrupted
         }
         #expect(ContinuousClock.now - start < .seconds(9))
         #expect(try await link.run("hi") == "hi")
@@ -247,6 +248,8 @@ struct SecondAddressTests {
         #expect(try store.load(id) == nil)
         try store.save(hostKey(mac), id)
         #expect(try store.load(id) == hostKey(mac))
+        try store.save(hostKey(stranger), id)
+        #expect(try store.load(id) == hostKey(stranger))
     }
 
     /// `ssh-keygen -lf` prints this for the same key.
@@ -277,19 +280,29 @@ struct SecondAddressTests {
         #expect(!found.nextStep.contains("Remote Login"))
     }
 
-    @Test func disconnectStopsConnecting() async throws {
+    /// Going to the background stops an attempt. The command waiting for it
+    /// was not sent, so it just connects again.
+    @Test func disconnectWhileConnectingIsNotAnError() async throws {
         let port = freePort()
         let silent = try await Relay(home, port, to: nil)
-        let link = link(host(port: port, home))
-        let attempt = Task { try await link.run("hi") }
+        let server = try await server(away, port, mac)
+        let link = link(host(port: port, home, away))
+        pins.set(hostKey(mac), link.host)
+        let waiting = Task { try await link.run("hi") }
         try await Task.sleep(for: .milliseconds(300))
-        let start = ContinuousClock.now
         link.disconnect()
-        await #expect { try await attempt.value } throws: {
-            ($0 as? RemoteBackendError)?.code == RemoteBackendError.unreachable
-        }
-        #expect(ContinuousClock.now - start < .seconds(1))
-        _ = silent
+        #expect(try await waiting.value == "hi")
+        #expect(link.isConnected)
+        _ = (silent, server)
+    }
+
+    /// While no key is saved the second address always says "unknown key".
+    /// The login that failed at the first one is the thing to fix.
+    @Test func wrongLoginIsNotHiddenByTheSecondAddress() async throws {
+        let port = freePort()
+        let servers = [try await server(home, port, mac, accepts: stranger), try await server(away, port, mac, accepts: stranger)]
+        #expect(await problem(link(host(port: port, home, away)))?.kind == .wrongKey)
+        _ = servers
     }
 }
 

@@ -65,18 +65,23 @@ final class HostLink {
             throw RemoteBackendError(message: "Command failed on the Mac (exit \(e.exitCode))", code: "exit")
         } catch {
             logger.error("exec failed: \(String(describing: error))")
-            // A new connection may be up by the time this one's commands fail.
-            if connection == generation { disconnect() }
+            // Someone else may have closed this connection already, and a new
+            // one may be up by now.
+            let ours = connection == generation
+            if ours { disconnect() }
             throw RemoteBackendError(
                 message: "Lost the connection to \(host.displayName)",
                 code: RemoteBackendError.connectionLost,
-                problem: ConnectionProblem(error, host: address, port: host.port))
+                problem: ours
+                    ? ConnectionProblem(error, host: address, port: host.port)
+                    : ConnectionProblem(kind: .interrupted, host: address, port: host.port, technical: ""))
         }
     }
 
     func disconnect() {
         generation += 1
         connecting?.cancel()
+        connecting = nil
         check?.cancel()
         ssh.disconnect()
         isConnected = false
@@ -110,6 +115,20 @@ final class HostLink {
     }
 
     private func ensureConnected() async throws {
+        do {
+            try await joinConnection()
+        } catch is CancellationError {
+            // `disconnect` stopped the attempt. Nothing was sent, so try once more.
+            try Task.checkCancellation()
+            do { try await joinConnection() } catch is CancellationError {
+                let problem = ConnectionProblem(kind: .interrupted, host: host.hostname, port: host.port, technical: "")
+                throw RemoteBackendError(message: problem.cause, code: RemoteBackendError.unreachable, problem: problem)
+            }
+        }
+    }
+
+    /// Connects, or waits for the attempt already under way.
+    private func joinConnection() async throws {
         if isConnected {
             if ssh.isAlive { return }
             disconnect()   // the Mac hung up; nothing was sent yet, so just reconnect
@@ -121,8 +140,8 @@ final class HostLink {
                 isConnected = true
                 address = connected.address
                 rejected = connected.rejected
-            } catch is CancellationError {
-                throw RemoteBackendError(message: "The connection was interrupted", code: RemoteBackendError.unreachable)
+            } catch let error as CancellationError {
+                throw error
             } catch {
                 let problem = error as? ConnectionProblem
                     ?? ConnectionProblem(error, host: host.hostname, port: host.port)

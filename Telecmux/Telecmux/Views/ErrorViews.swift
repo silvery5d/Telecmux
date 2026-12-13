@@ -13,7 +13,10 @@ struct ErrorBanner: View {
                 if let problem = error.problem {
                     if problem.cause != error.message { Text(problem.cause).font(.footnote) }
                     Text(problem.nextStep).font(.caption)
-                    Text(problem.technical).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                    if !problem.technical.isEmpty {
+                        Text(problem.technical).font(.caption2).foregroundStyle(.secondary)
+                            .lineLimit(problem.hostKey == nil ? 2 : nil)   // fingerprints must be whole
+                    }
                     if let key = problem.hostKey { TrustKeyButton(rejected: key).padding(.top, 4) }
                 }
             }
@@ -60,13 +63,16 @@ struct TrustKeyButton: View {
     let rejected: HostKeyRejected
     var then: () -> Void = {}
     @Environment(HostLink.self) private var link: HostLink?
-    @State private var asking = false
+    /// The key as it was when the owner tapped; `rejected` follows every poll.
+    @State private var asked: HostKeyRejected?
     @State private var failure: String?
 
     var body: some View {
-        Button("Trust this key") { asking = true }
+        Button("Trust this key") { asked = rejected }
             .buttonStyle(.bordered)
-            .confirmationDialog("Trust the key from \(rejected.address)?", isPresented: $asking, titleVisibility: .visible) {
+            .confirmationDialog("Trust the key from \(asked?.address ?? "")?",
+                                isPresented: Binding(get: { asked != nil }, set: { if !$0 { asked = nil } }),
+                                titleVisibility: .visible, presenting: asked) { rejected in
                 Button("Trust", role: rejected.saved == nil ? nil : .destructive) {
                     do {
                         try link?.trust(rejected.offered)
@@ -75,7 +81,7 @@ struct TrustKeyButton: View {
                         failure = error.localizedDescription
                     }
                 }
-            } message: {
+            } message: { rejected in
                 Text("\(rejected.offered.fingerprint)\n\nFrom then on TeleOrca logs in only to a computer with this key, at every address of this Mac.")
             }
         if let failure { Text(failure).font(.caption) }

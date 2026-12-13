@@ -116,7 +116,11 @@ final class SSHConnectionManager {
             )
             return Session(client: client, group: group, hostKey: check.key)
         } catch {
-            group.shutdownGracefully { _ in }
+            // After a timeout a name lookup may still be running, and NIO
+            // traps when its answer finds the loop gone.
+            let delay: Int64
+            if case ChannelError.connectTimeout = error { delay = 120 } else { delay = 0 }
+            group.next().scheduleTask(in: .seconds(delay)) { group.shutdownGracefully { _ in } }
             throw error
         }
     }

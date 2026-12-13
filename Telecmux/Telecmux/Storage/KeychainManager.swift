@@ -29,12 +29,16 @@ enum KeychainStore {
 
     @discardableResult
     static func store(_ bytes: Data, as account: String) throws -> String {
-        // Idempotent: clear any existing entry first so writes always replace.
-        SecItemDelete(baseQuery(account: account) as CFDictionary)
-        var addQuery = baseQuery(account: account)
-        addQuery[kSecValueData as String] = bytes
-        addQuery[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        let status = SecItemAdd(addQuery as CFDictionary, nil)
+        // Replace in place, so a failed write leaves the old entry alone.
+        let values: [String: Any] = [
+            kSecValueData as String: bytes,
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+        ]
+        let query = baseQuery(account: account)
+        var status = SecItemUpdate(query as CFDictionary, values as CFDictionary)
+        if status == errSecItemNotFound {
+            status = SecItemAdd(query.merging(values) { $1 } as CFDictionary, nil)
+        }
         guard status == errSecSuccess else { throw Failure.write(status) }
         return account
     }

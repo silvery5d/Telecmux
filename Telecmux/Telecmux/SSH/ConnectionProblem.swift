@@ -14,6 +14,8 @@ struct ConnectionProblem: LocalizedError, Equatable {
         case changedKey
         /// No key is saved yet and only the second address answered.
         case unknownKey
+        /// TeleOrca closed the connection itself, for example because the network changed.
+        case interrupted
     }
 
     let kind: Kind
@@ -34,7 +36,7 @@ struct ConnectionProblem: LocalizedError, Equatable {
     /// than one that stayed silent, and a wrong key tells most.
     init(attempts: [(address: String, error: Error)], port: Int) {
         let kinds = attempts.map { Self.kind(of: $0.error) }
-        let telling = [.changedKey, .unknownKey, .wrongKey].lazy.compactMap { kinds.firstIndex(of: $0) }.first
+        let telling = [.changedKey, .wrongKey, .unknownKey].lazy.compactMap { kinds.firstIndex(of: $0) }.first
         if let index = telling ?? (attempts.count == 1 ? 0 : nil) {
             self.init(attempts[index].error, host: attempts[index].address, port: port)
             return
@@ -94,6 +96,9 @@ struct ConnectionProblem: LocalizedError, Equatable {
         case .unknownKey:
             cause = "TeleOrca has not seen this Mac's key yet"
             nextStep = "Connect once at home, then the second address works too. Or compare the key below with the Mac: run ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub there."
+        case .interrupted:
+            cause = "The connection to \(host) was interrupted"
+            nextStep = "TeleOrca connects again by itself."
         case .noneAnswered:
             cause = "Neither address of this Mac answered"
             nextStep = "At home: check that the Mac is awake and the phone is on the same Wi-Fi. Away from home: Tailscale may be off on the phone or on the Mac. Open it on both and check that it says connected."

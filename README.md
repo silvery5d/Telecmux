@@ -63,8 +63,9 @@ whole path before you install.
 Edit the Mac in the app (swipe it in the list) and fill in **Second address**
 with its [Tailscale](https://tailscale.com) name or 100.x address. Port, user
 name and key are shared by both. The first address gets a head start of one
-second, then both are tried and the first to log in is used, again after every
-network change. The bot list shows at the bottom which one that was.
+second, then both are tried and the first to log in is used. After a network
+change the app checks the connection and, if it is dead, tries both again. The
+bot list shows at the bottom which address is in use.
 
 The Mac's SSH host key belongs to the Mac, not to an address. The app stores it
 in the phone's Keychain the first time the first address logs in, and from then
