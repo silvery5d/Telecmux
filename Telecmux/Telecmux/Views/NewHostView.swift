@@ -21,7 +21,6 @@ struct NewHostView: View {
     @State private var portText: String   = "22"
     @State private var username: String   = ""
     @State private var privateKey: String = ""
-    @State private var backend: BackendKind = .orca
 
     @State private var saveFailure: String?
 
@@ -37,7 +36,6 @@ struct NewHostView: View {
         NavigationStack {
             Form {
                 connectionSection
-                backendSection
                 privateKeySection
                 if let saveFailure { errorSection(saveFailure) }
             }
@@ -49,7 +47,6 @@ struct NewHostView: View {
                     hostname    = existing.hostname
                     portText    = String(existing.port)
                     username    = existing.username
-                    backend     = existing.backend
                     // Don't reveal the stored private key; user can re-paste
                     // to replace, otherwise the Keychain value stays put.
                 }
@@ -81,25 +78,6 @@ struct NewHostView: View {
         }
     }
 
-    private var backendSection: some View {
-        Section {
-            Picker("App on the Mac", selection: $backend) {
-                ForEach(BackendKind.allCases, id: \.self) { kind in
-                    Text(kind.displayLabel).tag(kind)
-                }
-            }
-        } footer: {
-            switch backend {
-            case .orca:
-                Text("Runs /Applications/Orca.app/Contents/Resources/bin/orca over SSH. Needs Remote Login on and Orca open; no extra Orca settings.")
-                    .font(.caption2)
-            case .cmux:
-                Text("Runs the cmux CLI over SSH. Needs cmux on PATH and Socket control mode set to Automation mode.")
-                    .font(.caption2)
-            }
-        }
-    }
-
     private var privateKeySection: some View {
         Section {
             TextEditor(text: $privateKey)
@@ -123,7 +101,7 @@ struct NewHostView: View {
 
     private func errorSection(_ message: String) -> some View {
         Section {
-            IconLabel(message, Icons.warning)
+            Label(message, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.red)
         }
     }
@@ -170,7 +148,6 @@ struct NewHostView: View {
             host.port         = port
             host.username     = username
             host.privateKeyRef = keyAccount
-            host.backend      = backend
             dataStore.updateHost(host)
         } else {
             let host = Host(
@@ -178,8 +155,7 @@ struct NewHostView: View {
                 hostname: hostname,
                 port: port,
                 username: username,
-                privateKeyRef: keyAccount,
-                backend: backend
+                privateKeyRef: keyAccount
             )
             dataStore.addHost(host)
             onCreated?(host)

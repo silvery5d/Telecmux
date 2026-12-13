@@ -1,23 +1,22 @@
 import Foundation
 
-/// What kind of target this session points at.
-/// - `board`: workspace + terminal/chat overview, with the attention list
-/// - `pane`: focused on a single terminal handle (or chat session id)
+/// What kind of cmux target this session points at.
+/// - `board`: workspace + pane overview, with notifications surface
+/// - `pane`: focused on a single cmux surface
 enum SessionMode: String, Codable, CaseIterable {
     case board
     case pane
 
     var displayLabel: String {
         switch self {
-        case .board: "Board"
-        case .pane:  "Single terminal"
+        case .board: "cmux board"
+        case .pane:  "cmux pane"
         }
     }
 }
 
-/// A user-saved session. Each one binds to one Host and one optional
-/// target ref (for `pane` mode): an Orca `term_...` handle,
-/// an `orca_session_id:...` chat, or a cmux surface ref.
+/// A user-saved cmux session. Each one binds to one Host and one optional
+/// surface ref (for `pane` mode).
 struct Session: Identifiable, Codable, Hashable {
     var id: UUID = UUID()
     var displayName: String

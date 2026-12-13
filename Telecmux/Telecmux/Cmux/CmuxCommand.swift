@@ -70,6 +70,9 @@ enum CmuxCommand {
         "cmux send-key --surface \(shQuote(surfaceRef)) \(shQuote(key.lowercased()))"
     }
 
+    /// `cmux jump-to-unread`
+    static let jumpToUnread = "cmux jump-to-unread"
+
     // MARK: - shell quoting
 
     /// POSIX-safe single-quoting: wrap in `'…'`, replace any `'` with `'\''`.
