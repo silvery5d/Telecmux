@@ -2,6 +2,7 @@ import Foundation
 import Citadel
 import Crypto
 import NIOCore
+import NIOPosix
 import NIOSSH
 import os
 
@@ -11,44 +12,129 @@ private let logger = Logger(subsystem: "com.telecmux.teleorca", category: "SSH")
 /// `HostLink` decides when to connect and reconnect.
 @MainActor
 final class SSHConnectionManager {
-    private var client: SSHClient?
+    /// Connecting and logging in to one address. Also the limit while away
+    /// from home, where a LAN address mostly just stays silent.
+    nonisolated static let connectTimeout: TimeAmount = .seconds(10)
+    /// How long the first address is tried alone before the second joins.
+    nonisolated static let headStart: Duration = .seconds(1)
 
-    /// Throws a `ConnectionProblem`. Does nothing when already connected.
-    func connect(to host: Host) async throws {
-        guard client == nil else { return }
+    struct Connected {
+        let address: String
+        /// Other addresses that answered with a different key. They were
+        /// not used, but the owner should know.
+        let rejected: [HostKeyRejected]
+    }
+
+    private struct Session {
+        let client: SSHClient
+        let group: MultiThreadedEventLoopGroup
+        let hostKey: HostKey?
+    }
+
+    private var session: Session?
+    private let hostKeys: HostKeyStore
+    private let loadKey: @MainActor (Host) throws -> Data
+
+    init(hostKeys: HostKeyStore = .keychain,
+         loadKey: @escaping @MainActor (Host) throws -> Data = SSHConnectionManager.loadKeyBytes) {
+        self.hostKeys = hostKeys
+        self.loadKey = loadKey
+    }
+
+    /// False once either side closed the connection. A dead network does not
+    /// show here.
+    var isAlive: Bool { session?.client.isConnected ?? false }
+
+    /// Logs in at whichever of the host's addresses answers with the Mac's
+    /// key. Throws a `ConnectionProblem`, or `CancellationError`.
+    func connect(to host: Host) async throws -> Connected {
+        disconnect()
+        let addresses = host.addresses
         do {
-            let auth = try buildAuthMethod(for: host)
-            client = try await SSHClient.connect(
-                host: host.hostname,
-                port: host.port,
-                authenticationMethod: auth,
-                hostKeyValidator: .acceptAnything(),
-                reconnect: .never
-            )
+            let saved = try hostKeys.load(host.id)
+            // One each: an auth method is used up by a login attempt.
+            let auths = try addresses.map { _ in try buildAuthMethod(for: host) }
+            let race = AddressRace<Session>(addresses.count) { index in
+                try await Self.open(addresses[index], port: host.port, auth: auths[index],
+                                    check: HostKeyCheck(address: addresses[index], saved: saved,
+                                                        mayIntroduce: index == 0))
+            } discard: { Self.close($0) }
+            let (index, opened) = try await race.run(headStart: Self.headStart)
+            if Task.isCancelled { Self.close(opened); throw CancellationError() }
+            if saved == nil, let key = opened.hostKey {
+                do { try hostKeys.save(key, host.id) } catch { Self.close(opened); throw error }
+            }
+            session = opened
+            return Connected(address: addresses[index],
+                             rejected: race.earlierFailures.compactMap { $0 as? HostKeyRejected }
+                                .filter { $0.offered != opened.hostKey })
+        } catch let error as CancellationError {
+            throw error
+        } catch let failed as AddressRace<Session>.AllFailed {
+            logger.error("connect failed: \(String(describing: failed.errors))")
+            throw ConnectionProblem(attempts: Array(zip(addresses, failed.errors)), port: host.port)
         } catch {
             logger.error("connect failed: \(String(describing: error))")
             throw ConnectionProblem(error, host: host.hostname, port: host.port)
         }
     }
 
+    /// From now on this is the Mac's key. Only for a tap by the owner.
+    func trust(_ key: HostKey, for host: Host) throws {
+        try hostKeys.save(key, host.id)
+    }
+
     /// Runs a one-shot command and returns its stdout.
     func exec(_ command: String) async throws -> String {
-        guard let client else { throw Failure.notReady }
+        guard let client = session?.client else { throw Failure.notReady }
         let buffer = try await client.executeCommand(command)
+        // Citadel ends the output normally when the connection is cut, so a
+        // half answer would pass for a whole one.
+        guard client.isConnected else { throw ChannelError.eof }
         return buffer.getString(at: buffer.readerIndex, length: buffer.readableBytes) ?? ""
     }
 
     func disconnect() {
-        let old = client
-        client = nil
-        Task { try? await old?.close() }
+        if let session { Self.close(session) }
+        session = nil
+    }
+
+    /// Every connection gets its own event loop. Citadel leaves the socket
+    /// open when a login fails, and shutting the loop down closes it.
+    private static func open(_ address: String, port: Int, auth: SSHAuthenticationMethod,
+                             check: HostKeyCheck) async throws -> Session {
+        let group = MultiThreadedEventLoopGroup(numberOfThreads: 1)
+        do {
+            let client = try await SSHClient.connect(
+                host: address,
+                port: port,
+                authenticationMethod: auth,
+                hostKeyValidator: .custom(check),
+                reconnect: .never,
+                group: group,
+                connectTimeout: connectTimeout
+            )
+            return Session(client: client, group: group, hostKey: check.key)
+        } catch {
+            group.shutdownGracefully { _ in }
+            throw error
+        }
+    }
+
+    private static func close(_ session: Session) {
+        Task {
+            try? await session.client.close()
+            // Commands that were running still unwind on this loop.
+            try? await Task.sleep(for: .seconds(20))
+            session.group.shutdownGracefully { _ in }
+        }
     }
 
     // MARK: - auth
 
     private func buildAuthMethod(for host: Host) throws -> SSHAuthenticationMethod {
         guard !host.privateKeyRef.isEmpty else { throw Failure.noKeyConfigured }
-        let blob = try loadKeyBytes(for: host)
+        let blob = try loadKey(host)
         guard let pem = String(data: blob, encoding: .utf8) else { throw Failure.keyNotUTF8 }
 
         switch SSHKeyFormat.detect(in: pem) {
@@ -64,7 +150,7 @@ final class SSHConnectionManager {
         }
     }
 
-    private func loadKeyBytes(for host: Host) throws -> Data {
+    static func loadKeyBytes(for host: Host) throws -> Data {
         if KeychainStore.contains(host.privateKeyRef) {
             return try KeychainStore.load(host.privateKeyRef)
         }

@@ -80,6 +80,13 @@ read `TelecmuxTests/Fixtures/` via `#filePath`.
   holds one connection per host, reconnects, and never repeats a command.
   Orca replies are `{"id","ok","result"}`; errors are `ok:false` JSON with exit
   1, so commands end in `|| true`.
+- **Two addresses**: `SSHConnectionManager.connect` races `Host.addresses`
+  (`AddressRace`). The winner is the first login, not the first TCP connect: a
+  proxy app accepts connections for addresses it cannot reach. On a network
+  change `HostLink.networkChanged` asks the Mac whether the connection lives.
+- **Host keys**: one per Mac in the Keychain (`HostKeyStore`, account
+  `host-key-<host id>`), not in `Host`. Only the first address may introduce a
+  key, only after a login. `HostLink.trust` runs only from a tap.
 - **Chats**: `ChatBackend` (`Bots/BotModels.swift`), implemented in
   `Orca/OrcaChats.swift`. The id in `bot chats` is the `orcaSessionId`.
 - **Cards and avatars**: `Orca/OrcaBridge.swift` pipes `Resources/orca-bridge.js`
@@ -107,7 +114,7 @@ Telecmux/Telecmux/
 ├── App/TelecmuxApp.swift        # @main, URL handling
 ├── Models/                      # Host, Session (saved terminals), AppSettings
 ├── Storage/                     # DataStore (iCloud + local), KeychainManager
-├── SSH/                         # SSHConnectionManager (Citadel), HostLink, ConnectionProblem
+├── SSH/                         # SSHConnectionManager (Citadel), HostLink, HostKey, AddressRace, ConnectionProblem
 ├── Theme/Icons.swift            # every icon, as Nerd Font code points
 ├── Bots/                        # bot, chat, card models, AvatarStore, ChatTimeline, Markdown
 ├── Remote/                      # RemoteBackend, RemoteModels, RemoteController
@@ -142,6 +149,9 @@ Telecmux/Telecmux/
   no `orca` command answers one, the bridge does.
 - Orca 1.4.301 refuses an answer with an old card id or revision but accepts an
   old `expectedRuntimeFence`, so the bridge compares the fence itself.
+- Citadel leaves the socket open when a login fails, so each connection has its
+  own event loop that is shut down. Citadel also ends a command's output
+  normally when the connection is cut; `exec` checks for that.
 - Orca cuts an approval's `detail` at 4000 characters.
 - Mail from other agents arrives in history with the user role. `AgentMail`
   recognises it by its `──── From: ` header.

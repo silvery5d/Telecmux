@@ -18,6 +18,7 @@ struct NewHostView: View {
 
     @State private var displayName: String = ""
     @State private var hostname: String   = ""
+    @State private var secondHostname: String = ""
     @State private var portText: String   = "22"
     @State private var username: String   = ""
     @State private var privateKey: String = ""
@@ -47,6 +48,7 @@ struct NewHostView: View {
                 if let existing {
                     displayName = existing.displayName
                     hostname    = existing.hostname
+                    secondHostname = existing.secondHostname
                     portText    = String(existing.port)
                     username    = existing.username
                     backend     = existing.backend
@@ -61,23 +63,25 @@ struct NewHostView: View {
 
     private var connectionSection: some View {
         Section {
-            TextField("Display Name", text: $displayName)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-            TextField("Hostname or IP", text: $hostname)
-                .textContentType(.URL)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-            TextField("Port", text: $portText)
-                .keyboardType(.numberPad)
-            TextField("Username", text: $username)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
+            field("Name", "My Mac", $displayName)
+            field("Address", "my-mac.local", $hostname).textContentType(.URL)
+            field("Second address", "Optional", $secondHostname).textContentType(.URL)
+            field("Port", "22", $portText).keyboardType(.numberPad)
+            field("User name", "On the Mac", $username)
         } header: {
             Text("Connection")
         } footer: {
-            Text("Tip: hostnames work too — e.g. 100.x.x.x for a Tailscale node, or my-mac.local on the same WiFi.")
+            Text("First the address at home, such as my-mac.local or 192.168.x.x. For away from home, add the Mac's Tailscale name or 100.x address as the second one. TeleOrca uses whichever answers.")
                 .font(.caption2)
+        }
+    }
+
+    private func field(_ title: String, _ prompt: String, _ text: Binding<String>) -> some View {
+        LabeledContent(title) {
+            TextField(title, text: text, prompt: Text(prompt))
+                .multilineTextAlignment(.trailing)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
         }
     }
 
@@ -143,6 +147,9 @@ struct NewHostView: View {
     private func save() {
         saveFailure = nil
         let port = Int(portText) ?? 22
+        // A pasted address often brings a space along.
+        let hostname = hostname.trimmingCharacters(in: .whitespacesAndNewlines)
+        let secondHostname = secondHostname.trimmingCharacters(in: .whitespacesAndNewlines)
         let pasted = privateKey.trimmingCharacters(in: .whitespacesAndNewlines)
 
         // Determine the Keychain account for the key.
@@ -167,6 +174,7 @@ struct NewHostView: View {
         if var host = existing {
             host.displayName  = displayName
             host.hostname     = hostname
+            host.secondHostname = secondHostname
             host.port         = port
             host.username     = username
             host.privateKeyRef = keyAccount
@@ -176,6 +184,7 @@ struct NewHostView: View {
             let host = Host(
                 displayName: displayName,
                 hostname: hostname,
+                secondHostname: secondHostname,
                 port: port,
                 username: username,
                 privateKeyRef: keyAccount,

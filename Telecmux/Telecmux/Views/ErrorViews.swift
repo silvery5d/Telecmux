@@ -14,6 +14,7 @@ struct ErrorBanner: View {
                     if problem.cause != error.message { Text(problem.cause).font(.footnote) }
                     Text(problem.nextStep).font(.caption)
                     Text(problem.technical).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+                    if let key = problem.hostKey { TrustKeyButton(rejected: key).padding(.top, 4) }
                 }
             }
         }
@@ -45,10 +46,58 @@ struct ConnectionHelp: View {
                         .multilineTextAlignment(.center)
                         .textSelection(.enabled)
                 }
+                if let key = error.problem?.hostKey { TrustKeyButton(rejected: key, then: retry) }
             }
             .padding(24)
             .frame(maxWidth: .infinity)
         }
         .defaultScrollAnchor(.center)
+    }
+}
+
+/// Lets the owner accept a Mac's new key, after a second look at it.
+struct TrustKeyButton: View {
+    let rejected: HostKeyRejected
+    var then: () -> Void = {}
+    @Environment(HostLink.self) private var link: HostLink?
+    @State private var asking = false
+    @State private var failure: String?
+
+    var body: some View {
+        Button("Trust this key") { asking = true }
+            .buttonStyle(.bordered)
+            .confirmationDialog("Trust the key from \(rejected.address)?", isPresented: $asking, titleVisibility: .visible) {
+                Button("Trust", role: rejected.saved == nil ? nil : .destructive) {
+                    do {
+                        try link?.trust(rejected.offered)
+                        then()
+                    } catch {
+                        failure = error.localizedDescription
+                    }
+                }
+            } message: {
+                Text("\(rejected.offered.fingerprint)\n\nFrom then on TeleOrca logs in only to a computer with this key, at every address of this Mac.")
+            }
+        if let failure { Text(failure).font(.caption) }
+    }
+}
+
+/// Another address of the Mac answered with a different key while this
+/// connection works. Nothing to fix right now, but worth knowing.
+struct RejectedKeyNote: View {
+    let rejected: HostKeyRejected
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Icon(Icons.warning, size: 13)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(rejected.address) has a different key").font(.footnote.weight(.semibold))
+                Text("TeleOrca did not log in there and uses the other address. Away from home this can be someone else's computer; at home, check that the address is right.")
+                    .font(.caption)
+                Text("Now: \(rejected.offered.fingerprint)").font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+        .foregroundStyle(.orange)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

@@ -53,6 +53,7 @@ struct PaneBoardView: View {
             if let error = controller.lastError {
                 ErrorBanner(error: error)
             }
+            ForEach(link.rejected, id: \.address) { RejectedKeyNote(rejected: $0) }
 
             Section { workspacePicker }
 

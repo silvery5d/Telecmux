@@ -44,6 +44,7 @@ struct BotListView: View {
             if let error = model.error {
                 ErrorBanner(error: error)
             }
+            ForEach(link.rejected, id: \.address) { RejectedKeyNote(rejected: $0) }
             ForEach(model.bots) { bot in
                 if bot.status == .unavailable {
                     BotRow(bot: bot, picture: link.avatars.avatars[bot.id])
@@ -54,6 +55,13 @@ struct BotListView: View {
                 }
             }
             .alignmentGuide(.listRowSeparatorLeading) { _ in 56 }
+            if link.host.addresses.count > 1, let address = link.address {
+                Text("Connected through \(address)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+                    .listRowSeparator(.hidden)
+            }
         }
         .listStyle(.plain)
         .refreshable {

@@ -8,6 +8,13 @@ enum Route: Hashable {
     case chat(Host, id: String, title: String)
     case board(Host)
     case terminal(Host, RemotePane)
+
+    var host: Host {
+        switch self {
+        case .home(let host), .board(let host), .bot(let host, _, _, _),
+             .chat(let host, _, _), .terminal(let host, _): host
+        }
+    }
 }
 
 /// Root screen: the Macs. With a single Mac the app opens it directly.
@@ -47,7 +54,9 @@ struct HostListView: View {
                         .accessibilityLabel("Add a Mac")
                 }
             }
-            .navigationDestination(for: Route.self, destination: destination)
+            .navigationDestination(for: Route.self) { route in
+                destination(route).environment(links.link(for: route.host))
+            }
             .sheet(isPresented: $showingNewHost) {
                 NewHostView { path = [.home($0)] }
             }
@@ -93,7 +102,7 @@ struct HostListView: View {
                                 .frame(width: 28)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(host.displayName).font(.headline)
-                                Text("\(host.backend.displayLabel) on \(host.hostname)")
+                                Text("\(host.backend.displayLabel) on \(host.addresses.joined(separator: " or "))")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }

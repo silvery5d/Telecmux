@@ -1,5 +1,6 @@
 import Citadel
 import Foundation
+import Network
 import NIOCore
 import Observation
 import os
@@ -17,15 +18,24 @@ private let logger = Logger(subsystem: "com.telecmux.teleorca", category: "HostL
 final class HostLink {
     let host: Host
     private(set) var isConnected = false
+    /// Which of the host's addresses the connection uses.
+    private(set) var address: String?
+    /// Addresses that answered with a different key while another one worked.
+    private(set) var rejected: [HostKeyRejected] = []
 
     let avatars: AvatarStore
     @ObservationIgnored private var chats: [String: ChatModel] = [:]
-    private let ssh = SSHConnectionManager()
+    private let ssh: SSHConnectionManager
+    /// Counts connections, to tell which one a failure belongs to.
+    private var generation = 0
     private var connecting: Task<Void, Error>?
+    private var check: Task<Void, Never>?
     private static let timeout: Duration = .seconds(30)
+    private static let checkTimeout: Duration = .seconds(6)
 
-    init(host: Host) {
+    init(host: Host, ssh: SSHConnectionManager? = nil) {
         self.host = host
+        self.ssh = ssh ?? SSHConnectionManager()
         avatars = AvatarStore(hostID: host.id)
     }
 
@@ -44,6 +54,7 @@ final class HostLink {
 
     func run(_ command: String) async throws -> String {
         try await ensureConnected()
+        let (connection, address) = (generation, address ?? host.hostname)
         do {
             return try await Self.withTimeout(Self.timeout) { [ssh] in
                 try await ssh.exec(command)
@@ -54,49 +65,96 @@ final class HostLink {
             throw RemoteBackendError(message: "Command failed on the Mac (exit \(e.exitCode))", code: "exit")
         } catch {
             logger.error("exec failed: \(String(describing: error))")
-            disconnect()
+            // A new connection may be up by the time this one's commands fail.
+            if connection == generation { disconnect() }
             throw RemoteBackendError(
                 message: "Lost the connection to \(host.displayName)",
                 code: RemoteBackendError.connectionLost,
-                problem: ConnectionProblem(error, host: host.hostname, port: host.port))
+                problem: ConnectionProblem(error, host: address, port: host.port))
         }
     }
 
     func disconnect() {
+        generation += 1
+        connecting?.cancel()
+        check?.cancel()
         ssh.disconnect()
         isConnected = false
+        address = nil
+    }
+
+    /// The phone changed networks. A connection through Tailscale usually
+    /// survives that and one over the old Wi-Fi does not, so ask the Mac
+    /// instead of guessing. Without this, a dead connection goes unnoticed
+    /// until a command times out.
+    func networkChanged() {
+        guard isConnected else { return }
+        check?.cancel()
+        check = Task { [ssh] in
+            do {
+                _ = try await Self.withTimeout(Self.checkTimeout) { try await ssh.exec("true") }
+            } catch is CancellationError {
+            } catch {
+                guard !Task.isCancelled else { return }
+                logger.info("connection did not survive the network change")
+                disconnect()
+            }
+        }
+    }
+
+    /// The owner decided that this is the Mac's key now.
+    func trust(_ key: HostKey) throws {
+        try ssh.trust(key, for: host)
+        disconnect()
+        rejected = []
     }
 
     private func ensureConnected() async throws {
-        if isConnected { return }
+        if isConnected {
+            if ssh.isAlive { return }
+            disconnect()   // the Mac hung up; nothing was sent yet, so just reconnect
+        }
         if let connecting { return try await connecting.value }
-        let task = Task { [ssh, host] in
+        let task = Task {
             do {
-                try await ssh.connect(to: host)
+                let connected = try await ssh.connect(to: host)
+                isConnected = true
+                address = connected.address
+                rejected = connected.rejected
+            } catch is CancellationError {
+                throw RemoteBackendError(message: "The connection was interrupted", code: RemoteBackendError.unreachable)
             } catch {
-                let problem = ConnectionProblem(error, host: host.hostname, port: host.port)
+                let problem = error as? ConnectionProblem
+                    ?? ConnectionProblem(error, host: host.hostname, port: host.port)
                 throw RemoteBackendError(message: problem.cause, code: RemoteBackendError.unreachable, problem: problem)
             }
         }
         connecting = task
-        defer { connecting = nil }
+        defer { if connecting == task { connecting = nil } }
         try await task.value
-        isConnected = true
     }
 
-    /// A dead TCP connection can leave an exec hanging for minutes.
+    /// A dead TCP connection can leave an exec hanging for minutes. Does not
+    /// wait for the work to notice: the SSH library does not react to being
+    /// cancelled while it opens a channel.
     nonisolated static func withTimeout<T: Sendable>(
         _ limit: Duration, _ work: @escaping @Sendable () async throws -> T
     ) async throws -> T {
-        try await withThrowingTaskGroup(of: T.self) { group in
-            group.addTask { try await work() }
-            group.addTask {
-                try await Task.sleep(for: limit)
-                throw ChannelError.connectTimeout(.seconds(limit.components.seconds))
-            }
-            defer { group.cancelAll() }
-            return try await group.next()!
+        let (results, sink) = AsyncStream<Result<T, Error>>.makeStream(bufferingPolicy: .bufferingOldest(1))
+        let working = Task {
+            do { sink.yield(.success(try await work())) } catch { sink.yield(.failure(error)) }
         }
+        let clock = Task {
+            try await Task.sleep(for: limit)
+            sink.yield(.failure(ChannelError.connectTimeout(.seconds(limit.components.seconds))))
+        }
+        defer {
+            working.cancel()
+            clock.cancel()
+        }
+        // The stream ends without a result only when the caller is cancelled.
+        guard let result = await results.first(where: { _ in true }) else { throw CancellationError() }
+        return try result.get()
     }
 }
 
@@ -105,6 +163,14 @@ final class HostLink {
 @Observable
 final class HostLinks {
     @ObservationIgnored private var links: [UUID: HostLink] = [:]
+    @ObservationIgnored private let network = NWPathMonitor()
+
+    init() {
+        network.pathUpdateHandler = { [weak self] _ in
+            Task { @MainActor in self?.links.values.forEach { $0.networkChanged() } }
+        }
+        network.start(queue: .main)
+    }
 
     func link(for host: Host) -> HostLink {
         if let link = links[host.id], link.host == host { return link }

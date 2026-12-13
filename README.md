@@ -21,6 +21,8 @@ The bots, pictures and conversations shown here are invented.
 - Answers the questions a bot stops on: single and multiple choice, several
   questions in one card, or your own words. Approvals show the whole action
   first and offer a one-time allow or deny
+- Works away from home: give a Mac a second address, such as its Tailscale name,
+  and the app uses whichever answers
 - Says in plain words why a connection failed and what to try
 - Sends text as the owner, typed or by voice. A message to a busy bot is queued;
   hold the send button to put it into the running turn instead
@@ -55,6 +57,25 @@ These come from what Orca offers (checked with 1.4.301):
 
 Orca itself needs no settings. `scripts/orca-probe.sh user@mac` checks the
 whole path before you install.
+
+### Away from home
+
+Edit the Mac in the app (swipe it in the list) and fill in **Second address**
+with its [Tailscale](https://tailscale.com) name or 100.x address. Port, user
+name and key are shared by both. The first address gets a head start of one
+second, then both are tried and the first to log in is used, again after every
+network change. The bot list shows at the bottom which one that was.
+
+The Mac's SSH host key belongs to the Mac, not to an address. The app stores it
+in the phone's Keychain the first time the first address logs in, and from then
+on logs in only to a computer with that key. An address with a different key is
+never used: the app shows both fingerprints and asks. A second address cannot
+introduce a key by itself, so connect once at home first, or compare the
+fingerprint with `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the Mac.
+
+Tailscale is a VPN to iOS, and iOS runs one VPN at a time: a proxy app on the
+phone has to be off meanwhile. A proxy with a TUN mode on the Mac must leave
+`100.64.0.0/10` and `fd7a:115c:a1e0::/48` to Tailscale.
 
 ## Orca commands used
 
@@ -97,11 +118,11 @@ on it, also when the agent's process is not running.
 | Concern | Choice |
 |---|---|
 | Language | Swift / SwiftUI |
-| SSH | [Citadel](https://github.com/orlandos-nl/Citadel), one connection per Mac |
+| SSH | [Citadel](https://github.com/orlandos-nl/Citadel), one connection per Mac, one or two addresses |
 | Chats | `ChatBackend`, implemented by `OrcaBackend` |
 | Terminals | `RemoteBackend`, implemented by `OrcaBackend` and `CmuxBackend` |
 | Persistence | JSON in the iCloud container `iCloud.com.telecmux.teleorca`, local fallback |
-| Keys | iOS Keychain |
+| Keys | iOS Keychain, the private keys and each Mac's host key |
 | Icons | Subset of Symbols Nerd Font, named in `Theme/Icons.swift` |
 
 Bundle id `com.telecmux.teleorca` and URL scheme `teleorca://`, so it installs
